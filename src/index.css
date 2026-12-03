@@ -3,62 +3,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   SOMETHING ABOUT — Vivid Botanical Emerald + Sunlit Gold + Symmetrical Flow
-   Unified full-page atmosphere with zero harsh section discontinuities
+   SOMETHING ABOUT — Midnight Naval Blue + Crisp Ivory White + Antique Brass Gold
+   Inspired by user's Navy/White/Brass color swatch (dd568059.png)
    ========================================================================== */
 
 :root {
-  --bg-canvas: #eef8f2;
-  --bg-surface: rgba(255, 255, 255, 0.88);
-  --bg-elevated: rgba(220, 245, 231, 0.86);
-  --bg-muted: #d3eee0;
-  --ink-primary: #072216;
-  --ink-secondary: #2d5242;
-  --ink-tertiary: #4e7463;
-  --accent-primary: #059669;
-  --accent-bright: #10b981;
-  --accent-deep: #047857;
-  --accent-ochre: #d99b16;
-  --accent-soft: rgba(5, 150, 105, 0.11);
-  --hairline: rgba(5, 120, 87, 0.17);
-  --hairline-strong: rgba(5, 120, 87, 0.34);
-  --nav-bg: rgba(238, 248, 242, 0.93);
-  --nav-border: rgba(5, 150, 105, 0.32);
-  --slash-stripe: rgba(5, 150, 105, 0.028);
-  --rail-line: rgba(5, 150, 105, 0.24);
-  --line-vivid: rgba(5, 150, 105, 0.5);
-  --line-gold: rgba(217, 155, 22, 0.52);
-  --shard-fill: rgba(16, 185, 129, 0.085);
-  --bloom-emerald: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, transparent 70%);
-  --bloom-jade: radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, transparent 70%);
-  --bloom-ochre: radial-gradient(circle, rgba(245, 196, 66, 0.16) 0%, transparent 70%);
+  --bg-canvas: #f2f6fc;
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-elevated: rgba(226, 236, 252, 0.88);
+  --bg-muted: #dbe7fa;
+  --ink-primary: #09152b;
+  --ink-secondary: #31476b;
+  --ink-tertiary: #566e94;
+  --accent-primary: #1d4ed8;
+  --accent-bright: #2563eb;
+  --accent-deep: #102a5c;
+  --accent-ochre: #b98b24;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --hairline: rgba(16, 42, 92, 0.14);
+  --hairline-strong: rgba(16, 42, 92, 0.3);
+  --nav-bg: rgba(242, 246, 252, 0.94);
+  --nav-border: rgba(29, 78, 216, 0.28);
+  --slash-stripe: rgba(29, 78, 216, 0.028);
+  --rail-line: rgba(29, 78, 216, 0.22);
+  --line-vivid: rgba(37, 99, 235, 0.45);
+  --line-gold: rgba(185, 139, 36, 0.5);
+  --shard-fill: rgba(37, 99, 235, 0.075);
+  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
 }
 
 .dark {
-  --bg-canvas: #050d0a;
-  --bg-surface: rgba(10, 24, 18, 0.82);
-  --bg-elevated: rgba(15, 36, 27, 0.88);
-  --bg-muted: #143326;
-  --ink-primary: #f0fbf5;
-  --ink-secondary: #a2cbb8;
-  --ink-tertiary: #6ca08a;
-  --accent-primary: #10cf86;
-  --accent-bright: #34f5a8;
-  --accent-deep: #057a55;
-  --accent-ochre: #f5c842;
-  --accent-soft: rgba(16, 207, 134, 0.13);
-  --hairline: rgba(52, 245, 168, 0.16);
-  --hairline-strong: rgba(52, 245, 168, 0.34);
-  --nav-bg: rgba(6, 16, 12, 0.92);
-  --nav-border: rgba(52, 245, 168, 0.3);
-  --slash-stripe: rgba(16, 207, 134, 0.026);
-  --rail-line: rgba(52, 245, 168, 0.22);
-  --line-vivid: rgba(52, 245, 168, 0.45);
-  --line-gold: rgba(245, 200, 66, 0.46);
-  --shard-fill: rgba(16, 207, 134, 0.09);
-  --bloom-emerald: radial-gradient(circle, rgba(16, 207, 134, 0.22) 0%, transparent 70%);
-  --bloom-jade: radial-gradient(circle, rgba(20, 184, 166, 0.19) 0%, transparent 70%);
-  --bloom-ochre: radial-gradient(circle, rgba(245, 200, 66, 0.13) 0%, transparent 70%);
+  --bg-canvas: #060b16;
+  --bg-surface: rgba(11, 21, 41, 0.84);
+  --bg-elevated: rgba(16, 31, 61, 0.88);
+  --bg-muted: #162a52;
+  --ink-primary: #f4f7fc;
+  --ink-secondary: #a8bddb;
+  --ink-tertiary: #6d86ad;
+  --accent-primary: #2f7df6;
+  --accent-bright: #56b4ff;
+  --accent-deep: #13316b;
+  --accent-ochre: #e2be63;
+  --accent-soft: rgba(47, 125, 246, 0.14);
+  --hairline: rgba(147, 197, 253, 0.16);
+  --hairline-strong: rgba(147, 197, 253, 0.34);
+  --nav-bg: rgba(7, 14, 28, 0.93);
+  --nav-border: rgba(86, 180, 255, 0.3);
+  --slash-stripe: rgba(86, 180, 255, 0.028);
+  --rail-line: rgba(86, 180, 255, 0.22);
+  --line-vivid: rgba(86, 180, 255, 0.45);
+  --line-gold: rgba(226, 190, 99, 0.48);
+  --shard-fill: rgba(47, 125, 246, 0.1);
+  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.17) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(226, 190, 99, 0.13) 0%, transparent 70%);
 }
 
 @layer base {
@@ -82,7 +82,7 @@
 
   ::selection {
     background-color: var(--accent-primary);
-    color: #03150e;
+    color: #ffffff;
   }
 }
 
@@ -332,6 +332,134 @@
   animation: packet-slide 2.1s linear infinite;
 }
 
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scan-horizontal {
+  0%, 100% {
+    transform: translateX(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(276px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes ripple-expand {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-dot {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes bar-load {
+  0%, 100% {
+    transform: scaleX(0.48);
+  }
+  50% {
+    transform: scaleX(0.96);
+  }
+}
+
+@keyframes card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.anim-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-reverse 11s linear infinite;
+}
+
+.anim-scan-h {
+  animation: scan-horizontal 3.4s ease-in-out infinite;
+}
+
+.anim-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple-expand 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-dot 2.2s ease-in-out infinite;
+}
+
+.anim-bar-load {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: bar-load 2.8s ease-in-out infinite;
+}
+
+.project-card-sheen {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(86, 180, 255, 0.12) 48%,
+    rgba(226, 190, 99, 0.1) 56%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.group:hover .project-card-sheen {
+  animation: card-sheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Lanyard woven fabric pattern matching dark navy fotocheck ribbon */
+.lanyard-fabric {
+  background-color: #0b1938;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(147, 197, 253, 0.06) 0px,
+      rgba(147, 197, 253, 0.06) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    linear-gradient(90deg, #061024 0%, #122854 22%, #19366e 50%, #10244d 78%, #061024 100%);
+}
+
 @keyframes cursor-blink {
   0%, 49% {
     opacity: 1;
@@ -345,7 +473,6 @@
   animation: cursor-blink 1.05s step-end infinite;
 }
 
-/* View Transitions API */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.3s;
@@ -369,7 +496,13 @@
   .anim-ecg,
   .anim-pulse,
   .anim-float,
-  .anim-packet {
+  .anim-packet,
+  .anim-orbit-reverse,
+  .anim-scan-h,
+  .anim-ripple,
+  .anim-twinkle,
+  .anim-bar-load,
+  .project-card-sheen {
     animation: none !important;
   }
   ::view-transition-group(*),

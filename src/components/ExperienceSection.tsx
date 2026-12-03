@@ -22,6 +22,7 @@ import {
   PROFILE,
   TECH_STACK,
   type CertificateItem,
+  type ExperienceItem,
   type LinkedInEventItem,
 } from '../data/portfolioData';
 import {
@@ -40,6 +41,7 @@ export function ExperienceSection() {
   const [eventFilter, setEventFilter] = useState<EventFilter>('all');
   const [previewCert, setPreviewCert] = useState<CertificateItem | null>(null);
   const [previewEvent, setPreviewEvent] = useState<LinkedInEventItem | null>(null);
+  const [previewExp, setPreviewExp] = useState<ExperienceItem | null>(null);
 
   const selectedCv = CV_TRACKS.find((c) => c.id === selectedCvId) ?? CV_TRACKS[0];
 
@@ -77,22 +79,22 @@ export function ExperienceSection() {
           <div className="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
             {EXPERIENCES.map((exp, idx) => (
               <BlurReveal key={`${exp.role}-${exp.period}`} delay={idx * 0.06}>
-                <article className="py-6 md:py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
-                  <div className="lg:col-span-3">
-                    <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-primary)]">
-                      {exp.period}
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-9 space-y-2.5">
-                    <div>
-                      <h3 className="font-serif-editorial font-bold text-xl text-[var(--ink-primary)]">
-                        {exp.role}
-                      </h3>
-                      <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--ink-tertiary)] mt-0.5">
+                <article className="py-7 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-center">
+                  {/* Text & Impact Column */}
+                  <div className="lg:col-span-8 space-y-3">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-bright)]">
+                        {exp.period}
+                      </p>
+                      <span className="text-[var(--hairline-strong)]">/</span>
+                      <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--ink-tertiary)]">
                         {exp.organization}
                       </p>
                     </div>
+
+                    <h3 className="font-serif-editorial font-bold text-xl sm:text-2xl text-[var(--ink-primary)]">
+                      {exp.role}
+                    </h3>
 
                     <ul className="space-y-1.5">
                       {exp.bullets.map((bullet) => (
@@ -116,6 +118,41 @@ export function ExperienceSection() {
                         </span>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Real Experience Evidence Photo Card */}
+                  <div className="lg:col-span-4">
+                    <button
+                      type="button"
+                      onClick={() => runViewTransition(() => setPreviewExp(exp))}
+                      aria-label={`Ampliar foto de ${exp.role}`}
+                      className="group relative w-full overflow-hidden border border-[var(--hairline-strong)] hover:border-[var(--accent-bright)] transition-colors bg-[var(--bg-surface)] block cursor-pointer text-left"
+                    >
+                      <div
+                        className="relative aspect-[16/10] w-full overflow-hidden"
+                        style={{ backgroundColor: exp.photoBg ?? '#071022' }}
+                      >
+                        <img
+                          src={exp.photo}
+                          alt={exp.photoAlt}
+                          className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 ${
+                            exp.photoFit === 'contain' ? 'object-contain p-3' : 'object-cover'
+                          }`}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                        <span className="absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center bg-[#061024]/80 border border-sky-400/35 text-sky-200 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <ZoomIn className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <div className="px-3.5 py-2 border-t border-[var(--hairline)] flex items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-secondary)] truncate">
+                          {exp.photoCaption}
+                        </span>
+                        <span className="font-mono-tech text-[10px] text-[var(--accent-bright)] shrink-0">
+                          Ampliar
+                        </span>
+                      </div>
+                    </button>
                   </div>
                 </article>
               </BlurReveal>
@@ -398,7 +435,7 @@ export function ExperienceSection() {
                     type="button"
                     onClick={() => runViewTransition(() => setPreviewEvent(ev))}
                     aria-label={`Ampliar foto de ${ev.title}`}
-                    className="relative aspect-[16/11] w-full overflow-hidden bg-[#0a130f] block cursor-pointer border-b border-[var(--hairline)]"
+                    className="relative aspect-[16/11] w-full overflow-hidden bg-[#081224] block cursor-pointer border-b border-[var(--hairline)]"
                   >
                     <img
                       src={ev.photo}
@@ -407,7 +444,7 @@ export function ExperienceSection() {
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
-                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 font-mono-tech text-[10px] uppercase tracking-[0.12em] bg-black/75 text-emerald-300 border border-emerald-400/30">
+                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 font-mono-tech text-[10px] uppercase tracking-[0.12em] bg-[#061024]/85 text-sky-300 border border-sky-400/35">
                       {ev.typeLabel}
                     </span>
                     <span className="absolute bottom-2 right-2 w-7 h-7 flex items-center justify-center bg-black/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
@@ -541,7 +578,7 @@ export function ExperienceSection() {
                   </button>
                 </div>
               </div>
-              <div className="flex-1 overflow-auto bg-[#09100d] flex items-center justify-center p-4 min-h-[58vh]">
+              <div className="flex-1 overflow-auto bg-[#070f1f] flex items-center justify-center p-4 min-h-[58vh]">
                 {previewCert.fileType === 'pdf' && previewCert.fileUrl ? (
                   <iframe src={previewCert.fileUrl} title={previewCert.title} className="w-full h-[66vh] border-0 bg-white" />
                 ) : previewCert.fileUrl ? (
@@ -611,6 +648,62 @@ export function ExperienceSection() {
                     <X className="w-4 h-4" />
                   </button>
                 </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {/* EXPERIENCE EVIDENCE PHOTO LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {previewExp && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => runViewTransition(() => setPreviewExp(null))}
+            role="dialog"
+            aria-modal="true"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--hairline-strong)' }}
+              className="w-full max-w-3xl border overflow-hidden shadow-2xl"
+            >
+              <div
+                className="flex items-center justify-center max-h-[68vh] overflow-hidden"
+                style={{ backgroundColor: previewExp.photoBg ?? '#050b16' }}
+              >
+                <img
+                  src={previewExp.photo}
+                  alt={previewExp.photoAlt}
+                  className="max-h-[68vh] w-full object-contain"
+                />
+              </div>
+              <div className="p-5 flex items-center justify-between gap-4 border-t border-[var(--hairline)]">
+                <div>
+                  <p className="font-mono-tech text-[11px] text-[var(--accent-bright)] uppercase tracking-[0.14em]">
+                    {previewExp.period} · {previewExp.organization}
+                  </p>
+                  <h4 className="font-serif-editorial font-bold text-xl text-[var(--ink-primary)] mt-0.5">
+                    {previewExp.role}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[var(--ink-secondary)] mt-0.5">
+                    {previewExp.photoCaption}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => runViewTransition(() => setPreviewExp(null))}
+                  aria-label="Cerrar imagen"
+                  className="w-9 h-9 shrink-0 flex items-center justify-center border border-[var(--hairline)] text-[var(--ink-primary)] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
             </motion.div>
           </motion.div>

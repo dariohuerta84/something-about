@@ -85,7 +85,7 @@ export function Navbar({
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-sm"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm"
           >
             <span
               className="w-2 h-2 rotate-45 transition-transform duration-300 group-hover:rotate-90"
@@ -110,7 +110,7 @@ export function Navbar({
                       e.preventDefault();
                       scrollToSection(item.id);
                     }}
-                    className={`relative px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-full ${
+                    className={`relative px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full ${
                       active
                         ? 'text-[var(--ink-primary)] font-semibold'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'

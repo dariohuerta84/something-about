@@ -88,9 +88,35 @@ export const PROFILE = {
     'Software verificable, contenedores seguros y modelos reproducibles con impacto medible en salud, seguridad e investigación científica.',
 };
 
-export const CAREER_PLAN = [
+export type CareerIconKey = 'code' | 'shield' | 'atom';
+export type SoftSkillIconKey = 'heart-handshake' | 'users' | 'mic' | 'clock' | 'award' | 'server';
+
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  organization: string;
+  bullets: string[];
+  tags: string[];
+  photo: string;
+  photoAlt: string;
+  photoCaption: string;
+  photoFit?: 'cover' | 'contain';
+  photoBg?: string;
+}
+
+export const CAREER_PLAN: {
+  step: string;
+  icon: CareerIconKey;
+  phaseLabel: string;
+  period: string;
+  title: string;
+  focus: string;
+  description: string;
+  milestones: string[];
+}[] = [
   {
     step: '01',
+    icon: 'code',
     phaseLabel: 'FASE 01 · BASES',
     period: '2023 – 2025',
     title: 'Fundamentos & Ingeniería de Software',
@@ -105,6 +131,7 @@ export const CAREER_PLAN = [
   },
   {
     step: '02',
+    icon: 'shield',
     phaseLabel: 'FASE 02 · SEGURIDAD',
     period: '2025 – 2026',
     title: 'Ciberseguridad Defensiva y Ofensiva',
@@ -119,6 +146,7 @@ export const CAREER_PLAN = [
   },
   {
     step: '03',
+    icon: 'atom',
     phaseLabel: 'FASE 03 · FRONTERA',
     period: '2026 – Futuro',
     title: 'IA & Desarrollo Cuántico Aplicado',
@@ -151,29 +179,53 @@ export const HOBBIES = [
   },
 ];
 
-export const SOFT_SKILLS = {
+export const SOFT_SKILLS: {
+  reflection: string;
+  pillars: { icon: SoftSkillIconKey; name: string; detail: string }[];
+  starCases: {
+    icon: SoftSkillIconKey;
+    label: string;
+    context: string;
+    situation: string;
+    action: string;
+    result: string;
+  }[];
+} = {
   reflection:
-    'La técnica escala cuando se apoya en criterio humano: liderar equipos, comunicar hallazgos complejos con claridad y priorizar entregas iterativas de valor real.',
+    'La técnica escala cuando se sostiene en propósito humano: desde mi voluntariado en LEAD UPCH liderando la formación de ingresantes, hasta coordinar equipos multidisciplinarios comunicando hallazgos complejos con claridad.',
   pillars: [
     {
-      name: 'Liderazgo & Mentoría',
-      detail: 'Líder en LEAD UPCH; mentoría a ingresantes y 3 artículos científicos.',
+      icon: 'heart-handshake',
+      name: 'Voluntariado & Liderazgo (LEAD UPCH)',
+      detail: 'Líder del Pilar de Desarrollo Profesional: formación integral a ingresantes y mentoría en 3 artículos científicos.',
     },
     {
+      icon: 'users',
       name: 'Trabajo Multidisciplinario',
-      detail: 'Puente entre informática, electrónica, medicina y derecho.',
+      detail: 'Puente entre informática, electrónica, medicina y derecho en proyectos de impacto real.',
     },
     {
+      icon: 'mic',
       name: 'Comunicación Técnica',
-      detail: 'Ponente en UNICTEC UNI, Raspberry Jam ESAN y reportes de seguridad.',
+      detail: 'Ponente en UNICTEC UNI, IX Raspberry Jam ESAN y reportes ejecutivos de seguridad.',
     },
     {
+      icon: 'clock',
       name: 'Gestión del Tiempo',
-      detail: 'Equilibrio entre carrera, laboratorio L.I.A., voluntariado y hackathons.',
+      detail: 'Equilibrio efectivo entre la carrera, laboratorio L.I.A., voluntariado LEAD UPCH y hackathons.',
     },
   ],
   starCases: [
     {
+      icon: 'heart-handshake',
+      label: 'LEAD UPCH · Voluntariado, Liderazgo y Mentoría Científica',
+      context: 'Líder del Pilar de Desarrollo Profesional · Voluntariado Estudiantil',
+      situation: 'Estudiantes recién ingresantes afrontaban el inicio universitario sin acompañamiento práctico en habilidades blandas ni iniciación en investigación.',
+      action: 'Dirigí capacitaciones en liderazgo, comunicación asertiva y trabajo colaborativo, diseñando rutas de rigor metodológico y redacción académica.',
+      result: 'Fortalecí la proyección estudiantil de la nueva generación y guié exitosamente a 3 estudiantes en la formulación de su primer artículo científico.',
+    },
+    {
+      icon: 'award',
       label: 'QUIM DETECT 2 · Trabajo Multidisciplinario (KIWIE Seúl)',
       context: 'Hardware + Machine Learning bajo presión',
       situation: 'Desfases entre la captura física del sensor AS7343 y los modelos predictivos.',
@@ -181,7 +233,8 @@ export const SOFT_SKILLS = {
       result: 'Medalla de Plata (2do Puesto) en la XIX KIWIE 2026 en Corea del Sur.',
     },
     {
-      label: 'Servidores HINTON · Liderazgo e Infraestructura (L.I.A.)',
+      icon: 'server',
+      label: 'Servidores HINTON · Liderazgo Técnico e Infraestructura (L.I.A.)',
       context: '15 proyectos concurrentes en servidores Ubuntu',
       situation: 'Conflictos de dependencias, puertos y saturación de VRAM entre equipos.',
       action: 'Creé 6 plantillas Docker seguras y automatización de red/puertos en Bash.',
@@ -190,7 +243,7 @@ export const SOFT_SKILLS = {
   ],
 };
 
-export const EXPERIENCES = [
+export const EXPERIENCES: ExperienceItem[] = [
   {
     period: 'MAY 2026 – ACTUALIDAD',
     role: 'Miembro de Investigación & Desarrollo',
@@ -201,6 +254,10 @@ export const EXPERIENCES = [
       'Prototipos de IA representando a la UPCH con >90% de precisión analítica.',
     ],
     tags: ['Multi-Agent AI', 'Docker Security', 'Ubuntu', 'FastAPI'],
+    photo: './images/experience/lia-miembro-pizarra.jpg',
+    photoAlt: 'Pizarra de arquitectura de investigación en L.I.A. UPCH: Attention is All You Need, BioFilter, filtros FIR/IIR y métricas RMS/SNR',
+    photoCaption: 'Pizarra de Arquitectura · L.I.A. UPCH',
+    photoFit: 'cover',
   },
   {
     period: 'MAR 2026 – ACTUALIDAD',
@@ -211,6 +268,11 @@ export const EXPERIENCES = [
       'Mentoría metodológica guiando a 3 estudiantes en su primer artículo científico.',
     ],
     tags: ['Liderazgo', 'Mentoría', 'Comunicación'],
+    photo: './images/experience/lead-upch.jpg',
+    photoAlt: 'Insignia oficial del voluntariado estudiantil LEAD UPCH',
+    photoCaption: 'LEAD UPCH · Voluntariado Estudiantil',
+    photoFit: 'contain',
+    photoBg: '#27036d',
   },
   {
     period: 'NOV 2025 – ABR 2026',
@@ -221,6 +283,10 @@ export const EXPERIENCES = [
       'Balanceo de VRAM, CPU e hilos sosteniendo 15 proyectos concurrentes en HINTON 1 y 2.',
     ],
     tags: ['Linux', 'Dockerfiles', 'CUDA', 'Bash'],
+    photo: './images/experience/lia-rotante-hinton.jpg',
+    photoAlt: 'Entrenamiento neuronal en servidor SSH HINTON2 con doble GPU NVIDIA RTX A6000 y monitoreo nvidia-smi',
+    photoCaption: 'Servidor HINTON2 · Dual RTX A6000',
+    photoFit: 'cover',
   },
 ];
 
