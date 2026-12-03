@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   SOMETHING ABOUT — Vivid Botanical Emerald + Sunlit Gold + Symmetrical Flow
+   Unified full-page atmosphere with zero harsh section discontinuities
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #eef8f2;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-elevated: rgba(220, 245, 231, 0.86);
+  --bg-muted: #d3eee0;
+  --ink-primary: #072216;
+  --ink-secondary: #2d5242;
+  --ink-tertiary: #4e7463;
+  --accent-primary: #059669;
+  --accent-bright: #10b981;
+  --accent-deep: #047857;
+  --accent-ochre: #d99b16;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --hairline: rgba(5, 120, 87, 0.17);
+  --hairline-strong: rgba(5, 120, 87, 0.34);
+  --nav-bg: rgba(238, 248, 242, 0.93);
+  --nav-border: rgba(5, 150, 105, 0.32);
+  --slash-stripe: rgba(5, 150, 105, 0.028);
+  --rail-line: rgba(5, 150, 105, 0.24);
+  --line-vivid: rgba(5, 150, 105, 0.5);
+  --line-gold: rgba(217, 155, 22, 0.52);
+  --shard-fill: rgba(16, 185, 129, 0.085);
+  --bloom-emerald: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(245, 196, 66, 0.16) 0%, transparent 70%);
+}
+
+.dark {
+  --bg-canvas: #050d0a;
+  --bg-surface: rgba(10, 24, 18, 0.82);
+  --bg-elevated: rgba(15, 36, 27, 0.88);
+  --bg-muted: #143326;
+  --ink-primary: #f0fbf5;
+  --ink-secondary: #a2cbb8;
+  --ink-tertiary: #6ca08a;
+  --accent-primary: #10cf86;
+  --accent-bright: #34f5a8;
+  --accent-deep: #057a55;
+  --accent-ochre: #f5c842;
+  --accent-soft: rgba(16, 207, 134, 0.13);
+  --hairline: rgba(52, 245, 168, 0.16);
+  --hairline-strong: rgba(52, 245, 168, 0.34);
+  --nav-bg: rgba(6, 16, 12, 0.92);
+  --nav-border: rgba(52, 245, 168, 0.3);
+  --slash-stripe: rgba(16, 207, 134, 0.026);
+  --rail-line: rgba(52, 245, 168, 0.22);
+  --line-vivid: rgba(52, 245, 168, 0.45);
+  --line-gold: rgba(245, 200, 66, 0.46);
+  --shard-fill: rgba(16, 207, 134, 0.09);
+  --bloom-emerald: radial-gradient(circle, rgba(16, 207, 134, 0.22) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(20, 184, 166, 0.19) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(245, 200, 66, 0.13) 0%, transparent 70%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #03150e;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.font-display {
+  font-family: "Archivo", "Inter", sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Ultra-soft translucent animated diagonal mesh spanning ALL sections seamlessly */
+@keyframes diagonal-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(96px, 48px, 0);
+  }
+}
+
+.fullpage-diagonal-mesh {
+  position: absolute;
+  inset: -120px;
+  background-image:
+    repeating-linear-gradient(
+      -26deg,
+      transparent 0px,
+      transparent 52px,
+      var(--slash-stripe) 52px,
+      var(--slash-stripe) 68px
+    ),
+    repeating-linear-gradient(
+      26deg,
+      transparent 0px,
+      transparent 94px,
+      var(--slash-stripe) 94px,
+      var(--slash-stripe) 96px
+    );
+  animation: diagonal-drift 22s linear infinite;
+}
+
+@keyframes rail-pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0px) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.12);
+  }
+}
+
+@keyframes slow-diamond-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-rail-glow {
+  animation: rail-pulse-glow 3.4s ease-in-out infinite;
+}
+
+.anim-diamond-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slow-diamond-spin 18s linear infinite;
+}
+
+.p5-command-bar {
+  clip-path: polygon(0 0, 100% 0, 96.5% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   Native CSS Scroll-Driven Animations (modern-web-guidance compliant)
+   ========================================================================== */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright), var(--accent-ochre));
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes subtle-parallax-frame {
+      from {
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        transform: translateY(-16px) scale(1);
+      }
+    }
+
+    .css-scroll-parallax {
+      animation: subtle-parallax-frame auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+/* ==========================================================================
+   Live Project Technical SVG Animations
+   ========================================================================== */
+@keyframes scan-vertical {
+  0%, 100% {
+    transform: translateY(-90px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(105px);
+    opacity: 0.98;
+  }
+}
+
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ecg-trace {
+  0% {
+    stroke-dashoffset: 560;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-node {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes float-y {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes packet-slide {
+  0% {
+    transform: translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(132px);
+    opacity: 0;
+  }
+}
+
+.anim-scan-v {
+  animation: scan-vertical 3.6s ease-in-out infinite;
+}
+.anim-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-slow 16s linear infinite;
+}
+.anim-radar {
+  transform-origin: 320px 195px;
+  animation: radar-sweep 5s linear infinite;
+}
+.anim-dash {
+  animation: dash-flow 1.7s linear infinite;
+}
+.anim-ecg {
+  stroke-dasharray: 560;
+  animation: ecg-trace 3s linear infinite;
+}
+.anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-node 2.3s ease-in-out infinite;
+}
+.anim-float {
+  animation: float-y 3.8s ease-in-out infinite;
+}
+.anim-packet {
+  animation: packet-slide 2.1s linear infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: cursor-blink 1.05s step-end infinite;
+}
+
+/* View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-cursor,
+  .scroll-progress-bar,
+  .css-scroll-parallax,
+  .fullpage-diagonal-mesh,
+  .anim-rail-glow,
+  .anim-diamond-spin,
+  .anim-scan-v,
+  .anim-orbit,
+  .anim-radar,
+  .anim-dash,
+  .anim-ecg,
+  .anim-pulse,
+  .anim-float,
+  .anim-packet {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
