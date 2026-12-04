@@ -3,62 +3,108 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   SOMETHING ABOUT — Midnight Naval Blue + Crisp Ivory White + Antique Brass Gold
-   Inspired by user's Navy/White/Brass color swatch (dd568059.png)
+   SOMETHING ABOUT — Tactile Neo-Brutalist Royal Navy + Cobalt + Brass Gold
+   Fuses JellyKit hard-edge developer craft with Matias's Royal Navy palette
    ========================================================================== */
 
 :root {
-  --bg-canvas: #f2f6fc;
-  --bg-surface: rgba(255, 255, 255, 0.9);
-  --bg-elevated: rgba(226, 236, 252, 0.88);
-  --bg-muted: #dbe7fa;
-  --ink-primary: #09152b;
-  --ink-secondary: #31476b;
-  --ink-tertiary: #566e94;
+  --bg-canvas: #eef3fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e2ecfc;
+  --bg-muted: #d5e2f8;
+  --ink-primary: #091324;
+  --ink-secondary: #2d4266;
+  --ink-tertiary: #52688c;
   --accent-primary: #1d4ed8;
   --accent-bright: #2563eb;
-  --accent-deep: #102a5c;
-  --accent-ochre: #b98b24;
-  --accent-soft: rgba(29, 78, 216, 0.09);
-  --hairline: rgba(16, 42, 92, 0.14);
-  --hairline-strong: rgba(16, 42, 92, 0.3);
-  --nav-bg: rgba(242, 246, 252, 0.94);
-  --nav-border: rgba(29, 78, 216, 0.28);
-  --slash-stripe: rgba(29, 78, 216, 0.028);
+  --accent-deep: #0f2554;
+  --accent-ochre: #e2be63;
+  --accent-ochre-ink: #9c7112;
+  --accent-emerald: #109e6d;
+  --accent-emerald-bright: #16b87f;
+  --accent-emerald-soft: rgba(16, 158, 109, 0.11);
+  --accent-crimson: #d63b42;
+  --accent-crimson-bright: #e5484d;
+  --accent-crimson-soft: rgba(214, 59, 66, 0.1);
+  --accent-sky: #0284c7;
+  --accent-sky-bright: #0ea5e9;
+  --accent-sky-soft: rgba(2, 132, 199, 0.11);
+  --accent-violet: #7c3aed;
+  --accent-violet-bright: #8b5cf6;
+  --accent-violet-soft: rgba(124, 58, 237, 0.11);
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --hairline: rgba(9, 19, 36, 0.18);
+  --hairline-strong: rgba(9, 19, 36, 0.36);
+
+  /* Neo-Brutalist Tactile Tokens (Light Mode) */
+  --brutal-border: #0b1730;
+  --brutal-border-soft: rgba(11, 23, 48, 0.55);
+  --brutal-shadow: #0b1730;
+  --brutal-shadow-accent: #1d4ed8;
+  --brutal-shadow-gold: #0b1730;
+  --brutal-kbd-bg: #ffffff;
+  --brutal-kbd-ink: #091324;
+
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --nav-border: #0b1730;
+  --slash-stripe: rgba(29, 78, 216, 0.032);
   --rail-line: rgba(29, 78, 216, 0.22);
   --line-vivid: rgba(37, 99, 235, 0.45);
   --line-gold: rgba(185, 139, 36, 0.5);
   --shard-fill: rgba(37, 99, 235, 0.075);
-  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
-  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
-  --bloom-ochre: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(226, 190, 99, 0.18) 0%, transparent 70%);
 }
 
 .dark {
-  --bg-canvas: #060b16;
-  --bg-surface: rgba(11, 21, 41, 0.84);
-  --bg-elevated: rgba(16, 31, 61, 0.88);
-  --bg-muted: #162a52;
+  --bg-canvas: #070d19;
+  --bg-surface: #0c162b;
+  --bg-elevated: #122140;
+  --bg-muted: #182c56;
   --ink-primary: #f4f7fc;
-  --ink-secondary: #a8bddb;
-  --ink-tertiary: #6d86ad;
+  --ink-secondary: #aec2df;
+  --ink-tertiary: #728cb5;
   --accent-primary: #2f7df6;
   --accent-bright: #56b4ff;
   --accent-deep: #13316b;
   --accent-ochre: #e2be63;
-  --accent-soft: rgba(47, 125, 246, 0.14);
-  --hairline: rgba(147, 197, 253, 0.16);
-  --hairline-strong: rgba(147, 197, 253, 0.34);
-  --nav-bg: rgba(7, 14, 28, 0.93);
-  --nav-border: rgba(86, 180, 255, 0.3);
+  --accent-ochre-ink: #e2be63;
+  --accent-emerald: #19b880;
+  --accent-emerald-bright: #34d399;
+  --accent-emerald-soft: rgba(25, 184, 128, 0.13);
+  --accent-crimson: #e5484d;
+  --accent-crimson-bright: #f87171;
+  --accent-crimson-soft: rgba(229, 72, 77, 0.13);
+  --accent-sky: #38bdf8;
+  --accent-sky-bright: #7dd3fc;
+  --accent-sky-soft: rgba(56, 189, 248, 0.14);
+  --accent-violet: #8b5cf6;
+  --accent-violet-bright: #a78bfa;
+  --accent-violet-soft: rgba(139, 92, 246, 0.15);
+  --accent-soft: rgba(47, 125, 246, 0.15);
+  --hairline: rgba(147, 197, 253, 0.18);
+  --hairline-strong: rgba(147, 197, 253, 0.4);
+
+  /* Neo-Brutalist Tactile Tokens (Dark Mode — JellyKit high-contrast crispness) */
+  --brutal-border: rgba(191, 219, 254, 0.42);
+  --brutal-border-soft: rgba(147, 197, 253, 0.24);
+  --brutal-shadow: #02050c;
+  --brutal-shadow-accent: #2f7df6;
+  --brutal-shadow-gold: #153675;
+  --brutal-kbd-bg: #081123;
+  --brutal-kbd-ink: #e2ecf9;
+
+  --nav-bg: rgba(7, 13, 25, 0.94);
+  --nav-border: rgba(147, 197, 253, 0.34);
   --slash-stripe: rgba(86, 180, 255, 0.028);
   --rail-line: rgba(86, 180, 255, 0.22);
   --line-vivid: rgba(86, 180, 255, 0.45);
   --line-gold: rgba(226, 190, 99, 0.48);
   --shard-fill: rgba(47, 125, 246, 0.1);
-  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.24) 0%, transparent 70%);
-  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.17) 0%, transparent 70%);
-  --bloom-ochre: radial-gradient(circle, rgba(226, 190, 99, 0.13) 0%, transparent 70%);
+  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(226, 190, 99, 0.12) 0%, transparent 70%);
 }
 
 @layer base {
@@ -81,21 +127,327 @@
   }
 
   ::selection {
-    background-color: var(--accent-primary);
-    color: #ffffff;
+    background-color: var(--accent-ochre);
+    color: #091324;
   }
 }
 
+/* ==========================================================================
+   Typography Utilities (Neo-Brutalist Display + Space Grotesk + JetBrains Mono)
+   ========================================================================== */
+.font-brutal {
+  font-family: "Archivo Black", "Archivo", sans-serif;
+  letter-spacing: -0.03em;
+}
+
 .font-serif-editorial {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: "Space Grotesk", "Archivo", sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-display {
-  font-family: "Archivo", "Inter", sans-serif;
+  font-family: "Space Grotesk", "Archivo", "Inter", sans-serif;
 }
 
 .font-mono-tech {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   Tactile Neo-Brutalist Primitives (Inspired by JellyKit Reference)
+   ========================================================================== */
+.brutal-card {
+  border: 2px solid var(--brutal-border);
+  background-color: var(--bg-surface);
+  box-shadow: 4px 4px 0px var(--brutal-shadow);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.brutal-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent-bright);
+  box-shadow: 6px 6px 0px var(--brutal-shadow-accent);
+}
+
+.brutal-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--brutal-shadow);
+}
+
+/* Harmonized Emerald Green & Crimson Red Tactile Card Accents */
+.brutal-card-emerald {
+  border-color: var(--accent-emerald);
+  box-shadow: 4px 4px 0px var(--accent-emerald);
+}
+
+.brutal-card-emerald.brutal-card-interactive:hover {
+  border-color: var(--accent-emerald-bright);
+  box-shadow: 6px 6px 0px var(--accent-emerald);
+}
+
+.brutal-card-crimson {
+  border-color: var(--accent-crimson);
+  box-shadow: 4px 4px 0px var(--accent-crimson);
+}
+
+.brutal-card-crimson.brutal-card-interactive:hover {
+  border-color: var(--accent-crimson-bright);
+  box-shadow: 6px 6px 0px var(--accent-crimson);
+}
+
+.brutal-card-gold {
+  border-color: #e2be63;
+  box-shadow: 4px 4px 0px #c99d36;
+}
+
+.brutal-card-gold.brutal-card-interactive:hover {
+  border-color: #f0d37e;
+  box-shadow: 6px 6px 0px #e2be63;
+}
+
+.brutal-card-sky {
+  border-color: var(--accent-sky);
+  box-shadow: 4px 4px 0px var(--accent-sky);
+}
+
+.brutal-card-sky.brutal-card-interactive:hover {
+  border-color: var(--accent-sky-bright);
+  box-shadow: 6px 6px 0px var(--accent-sky);
+}
+
+.brutal-card-violet {
+  border-color: var(--accent-violet);
+  box-shadow: 4px 4px 0px var(--accent-violet);
+}
+
+.brutal-card-violet.brutal-card-interactive:hover {
+  border-color: var(--accent-violet-bright);
+  box-shadow: 6px 6px 0px var(--accent-violet);
+}
+
+/* Tilted Bold Highlight Stickers inside Headlines */
+.brutal-sticker {
+  display: inline-block;
+  background-color: var(--accent-ochre);
+  color: #091324;
+  padding: 0.02em 0.24em 0.06em;
+  border: 2px solid #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  transform: rotate(-1.4deg);
+  line-height: 1.05;
+}
+
+.brutal-sticker-blue {
+  display: inline-block;
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  padding: 0.02em 0.24em 0.06em;
+  border: 2px solid #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  transform: rotate(-1.2deg);
+  line-height: 1.05;
+}
+
+.brutal-sticker-emerald {
+  display: inline-block;
+  background-color: var(--accent-emerald);
+  color: #061310;
+  padding: 0.02em 0.24em 0.06em;
+  border: 2px solid #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  transform: rotate(-1.3deg);
+  line-height: 1.05;
+}
+
+.brutal-sticker-crimson {
+  display: inline-block;
+  background-color: var(--accent-crimson);
+  color: #ffffff;
+  padding: 0.02em 0.24em 0.06em;
+  border: 2px solid #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  transform: rotate(-1.3deg);
+  line-height: 1.05;
+}
+
+.brutal-btn-emerald {
+  background-color: var(--accent-emerald);
+  color: #06140f;
+  border-color: #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+}
+
+.brutal-btn-emerald:hover {
+  background-color: var(--accent-emerald-bright);
+  box-shadow: 5px 5px 0px var(--accent-emerald);
+}
+
+.brutal-btn-crimson {
+  background-color: var(--accent-crimson);
+  color: #ffffff;
+  border-color: #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+}
+
+.brutal-btn-crimson:hover {
+  background-color: var(--accent-crimson-bright);
+  box-shadow: 5px 5px 0px var(--accent-crimson);
+}
+
+.brutal-btn-sky {
+  background-color: #38bdf8;
+  color: #061322;
+  border-color: #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+}
+
+.brutal-btn-sky:hover {
+  background-color: #7dd3fc;
+  box-shadow: 5px 5px 0px var(--accent-sky);
+}
+
+.brutal-btn-violet {
+  background-color: #8b5cf6;
+  color: #ffffff;
+  border-color: #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+}
+
+.brutal-btn-violet:hover {
+  background-color: #a78bfa;
+  box-shadow: 5px 5px 0px var(--accent-violet);
+}
+
+.brutal-sticker-sky {
+  display: inline-block;
+  background-color: #38bdf8;
+  color: #061322;
+  padding: 0.02em 0.24em 0.06em;
+  border: 2px solid #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  transform: rotate(-1.3deg);
+  line-height: 1.05;
+}
+
+.brutal-sticker-violet {
+  display: inline-block;
+  background-color: #8b5cf6;
+  color: #ffffff;
+  padding: 0.02em 0.24em 0.06em;
+  border: 2px solid #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  transform: rotate(-1.3deg);
+  line-height: 1.05;
+}
+
+/* Signature Diagonal-Striped Gold Showcase Panel (like JellyKit DROP ANYTHING / DM ME) */
+.brutal-gold-panel {
+  background-color: #e2be63;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(9, 19, 36, 0.055) 0px,
+    rgba(9, 19, 36, 0.055) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  color: #091324;
+  border: 2px solid #091324;
+  box-shadow: 6px 6px 0px var(--brutal-shadow-gold);
+}
+
+/* Tactile Pressable Buttons */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 2px solid var(--brutal-border);
+  box-shadow: 3px 3px 0px var(--brutal-shadow);
+  font-weight: 700;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+  cursor: pointer;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5px 5px 0px var(--brutal-shadow-accent);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--brutal-shadow);
+}
+
+.brutal-btn-gold {
+  background-color: #e2be63;
+  color: #091324;
+  border-color: #091324;
+  box-shadow: 3px 3px 0px var(--brutal-shadow-gold);
+}
+
+.brutal-btn-gold:hover {
+  background-color: #edd07e;
+  box-shadow: 5px 5px 0px var(--brutal-shadow-accent);
+}
+
+.brutal-btn-blue {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border-color: #091324;
+}
+
+.brutal-btn-dark {
+  background-color: #091324;
+  color: #f8fafc;
+  border-color: #091324;
+  box-shadow: 3px 3px 0px rgba(9, 19, 36, 0.35);
+}
+
+.brutal-btn-dark:hover {
+  background-color: #13284f;
+  box-shadow: 5px 5px 0px rgba(9, 19, 36, 0.55);
+}
+
+/* Developer Keycap Chips (like IMAGE | PDF | JSON | Ctrl K) */
+.brutal-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.48rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--brutal-kbd-bg);
+  color: var(--brutal-kbd-ink);
+  border: 1.5px solid var(--brutal-border);
+  box-shadow: 2px 2px 0px var(--brutal-shadow);
+  line-height: 1.3;
+}
+
+.brutal-kbd-light {
+  background-color: #ffffff;
+  color: #091324;
+  border: 1.5px solid #091324;
+  box-shadow: 2px 2px 0px rgba(9, 19, 36, 0.85);
+}
+
+.brutal-dashed-slot {
+  border: 2px dashed var(--brutal-border);
+  background-color: transparent;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.brutal-dashed-slot:hover {
+  border-color: var(--accent-ochre);
+  background-color: var(--accent-soft);
+  transform: translate(-2px, -2px);
 }
 
 /* Ultra-soft translucent animated diagonal mesh spanning ALL sections seamlessly */
@@ -301,37 +653,6 @@
   }
 }
 
-.anim-scan-v {
-  animation: scan-vertical 3.6s ease-in-out infinite;
-}
-.anim-orbit {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: orbit-slow 16s linear infinite;
-}
-.anim-radar {
-  transform-origin: 320px 195px;
-  animation: radar-sweep 5s linear infinite;
-}
-.anim-dash {
-  animation: dash-flow 1.7s linear infinite;
-}
-.anim-ecg {
-  stroke-dasharray: 560;
-  animation: ecg-trace 3s linear infinite;
-}
-.anim-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse-node 2.3s ease-in-out infinite;
-}
-.anim-float {
-  animation: float-y 3.8s ease-in-out infinite;
-}
-.anim-packet {
-  animation: packet-slide 2.1s linear infinite;
-}
-
 @keyframes orbit-reverse {
   from {
     transform: rotate(360deg);
@@ -392,28 +713,54 @@
   }
 }
 
+.anim-scan-v {
+  animation: scan-vertical 3.6s ease-in-out infinite;
+}
+.anim-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-slow 16s linear infinite;
+}
+.anim-radar {
+  transform-origin: 320px 195px;
+  animation: radar-sweep 5s linear infinite;
+}
+.anim-dash {
+  animation: dash-flow 1.7s linear infinite;
+}
+.anim-ecg {
+  stroke-dasharray: 560;
+  animation: ecg-trace 3s linear infinite;
+}
+.anim-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-node 2.3s ease-in-out infinite;
+}
+.anim-float {
+  animation: float-y 3.8s ease-in-out infinite;
+}
+.anim-packet {
+  animation: packet-slide 2.1s linear infinite;
+}
 .anim-orbit-reverse {
   transform-box: fill-box;
   transform-origin: center;
   animation: orbit-reverse 11s linear infinite;
 }
-
 .anim-scan-h {
   animation: scan-horizontal 3.4s ease-in-out infinite;
 }
-
 .anim-ripple {
   transform-box: fill-box;
   transform-origin: center;
   animation: ripple-expand 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
-
 .anim-twinkle {
   transform-box: fill-box;
   transform-origin: center;
   animation: twinkle-dot 2.2s ease-in-out infinite;
 }
-
 .anim-bar-load {
   transform-box: fill-box;
   transform-origin: left center;
@@ -427,8 +774,8 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(86, 180, 255, 0.12) 48%,
-    rgba(226, 190, 99, 0.1) 56%,
+    rgba(86, 180, 255, 0.14) 48%,
+    rgba(226, 190, 99, 0.12) 56%,
     transparent 100%
   );
   transform: translateX(-140%) skewX(-22deg);
@@ -439,14 +786,14 @@
   animation: card-sheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Lanyard woven fabric pattern matching dark navy fotocheck ribbon */
+/* Static woven midnight navy fabric strap for fotocheck lanyard */
 .lanyard-fabric {
   background-color: #0b1938;
   background-image:
     repeating-linear-gradient(
       45deg,
-      rgba(147, 197, 253, 0.06) 0px,
-      rgba(147, 197, 253, 0.06) 2px,
+      rgba(147, 197, 253, 0.065) 0px,
+      rgba(147, 197, 253, 0.065) 2px,
       transparent 2px,
       transparent 5px
     ),

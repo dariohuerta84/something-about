@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  ArrowRight,
   ArrowUpRight,
   Award,
   BadgeCheck,
@@ -22,28 +23,78 @@ import {
   PROFILE,
   TECH_STACK,
   type CertificateItem,
-  type ExperienceItem,
   type LinkedInEventItem,
 } from '../data/portfolioData';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import {
   BlurReveal,
   EDITORIAL_EASE,
-  WordBlurHeading,
   runViewTransition,
 } from './MotionPrimitives';
 
 type CertFilter = 'all' | 'ciberseguridad' | 'ia-datos' | 'profesional';
 type EventFilter = 'all' | 'concurso' | 'ponencia' | 'conferencia-salida';
 
+// Exp 0: Cobalt (L.I.A. Member), Exp 1: Emerald (LEAD UPCH Volunteering), Exp 2: Crimson (HINTON Infrastructure)
+const EXP_THEMES = [
+  {
+    card: '',
+    badgeBg: 'var(--accent-primary)',
+    badgeInk: '#ffffff',
+    dotBg: '#2f7df6',
+    arrow: 'text-[var(--accent-bright)]',
+  },
+  {
+    card: 'brutal-card-emerald',
+    badgeBg: 'var(--accent-emerald)',
+    badgeInk: '#06140f',
+    dotBg: '#19b880',
+    arrow: 'text-[var(--accent-emerald-bright)]',
+  },
+  {
+    card: 'brutal-card-crimson',
+    badgeBg: 'var(--accent-crimson)',
+    badgeInk: '#ffffff',
+    dotBg: '#e5484d',
+    arrow: 'text-[var(--accent-crimson-bright)]',
+  },
+];
+
+const STACK_THEMES = [
+  { card: '', title: 'text-[var(--accent-bright)]' },
+  { card: 'brutal-card-emerald', title: 'text-[var(--accent-emerald-bright)]' },
+  { card: 'brutal-card-crimson', title: 'text-[var(--accent-crimson-bright)]' },
+  { card: 'brutal-card-gold', title: 'text-[var(--accent-ochre-ink)]' },
+];
+
 export function ExperienceSection() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).experience;
+
   const [selectedCvId, setSelectedCvId] = useState<string>(CV_TRACKS[0].id);
   const [certFilter, setCertFilter] = useState<CertFilter>('all');
   const [eventFilter, setEventFilter] = useState<EventFilter>('all');
   const [previewCert, setPreviewCert] = useState<CertificateItem | null>(null);
   const [previewEvent, setPreviewEvent] = useState<LinkedInEventItem | null>(null);
-  const [previewExp, setPreviewExp] = useState<ExperienceItem | null>(null);
+  const [previewExpIdx, setPreviewExpIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!previewCert && !previewEvent && previewExpIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPreviewCert(null);
+        setPreviewEvent(null);
+        setPreviewExpIdx(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewCert, previewEvent, previewExpIdx]);
 
   const selectedCv = CV_TRACKS.find((c) => c.id === selectedCvId) ?? CV_TRACKS[0];
+  const selectedCvText =
+    t.cvTracks.find((c) => c.id === selectedCv.id) ?? t.cvTracks[0];
 
   const filteredCerts =
     certFilter === 'all'
@@ -55,161 +106,171 @@ export function ExperienceSection() {
       ? LINKEDIN_EVENTS
       : LINKEDIN_EVENTS.filter((e) => e.type === eventFilter);
 
+  const previewExpMeta = previewExpIdx !== null ? EXPERIENCES[previewExpIdx] : null;
+  const previewExpText = previewExpIdx !== null ? t.experiences[previewExpIdx] : null;
+  const previewEventText = previewEvent ? t.events[previewEvent.id] : null;
+
   return (
-    <section
-      id="experience"
-      className="py-16 md:py-22"
-    >
+    <section id="experience" className="py-16 md:py-22">
       <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-20">
         {/* ============================================================
-            1. EXPERIENCIA (Compact & Scannable)
+            1. RESEARCH & LEADERSHIP EXPERIENCE (Cobalt · Emerald · Crimson)
             ============================================================ */}
         <div>
           <BlurReveal>
-            <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--accent-primary)] mb-2">
-              02 · Desarrollo Profesional
+            <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-emerald-bright)] mb-2.5">
+              {t.eyebrow}
             </p>
           </BlurReveal>
-          <WordBlurHeading
-            text="Experiencia en investigación y liderazgo"
-            as="h2"
-            className="font-serif-editorial font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-[var(--ink-primary)] mb-10"
-          />
+          <BlurReveal delay={0.05}>
+            <h2 className="font-brutal uppercase text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.02] text-[var(--ink-primary)] mb-10">
+              {t.titlePrefix}{' '}
+              <span className="brutal-sticker">{t.titleSticker}</span>
+            </h2>
+          </BlurReveal>
 
-          <div className="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
-            {EXPERIENCES.map((exp, idx) => (
-              <BlurReveal key={`${exp.role}-${exp.period}`} delay={idx * 0.06}>
-                <article className="py-7 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-center">
-                  {/* Text & Impact Column */}
-                  <div className="lg:col-span-8 space-y-3">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-bright)]">
-                        {exp.period}
-                      </p>
-                      <span className="text-[var(--hairline-strong)]">/</span>
-                      <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--ink-tertiary)]">
-                        {exp.organization}
-                      </p>
-                    </div>
-
-                    <h3 className="font-serif-editorial font-bold text-xl sm:text-2xl text-[var(--ink-primary)]">
-                      {exp.role}
-                    </h3>
-
-                    <ul className="space-y-1.5">
-                      {exp.bullets.map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="text-sm leading-relaxed text-[var(--ink-secondary)] flex items-start gap-2.5"
+          <div className="space-y-5">
+            {EXPERIENCES.map((expMeta, idx) => {
+              const exp = t.experiences[idx];
+              const theme = EXP_THEMES[idx % EXP_THEMES.length];
+              return (
+                <BlurReveal key={`${expMeta.role}-${expMeta.period}`} delay={idx * 0.06}>
+                  <article className={`brutal-card brutal-card-interactive ${theme.card} p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center`}>
+                    {/* Text & Impact Column */}
+                    <div className="lg:col-span-8 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className="px-2 py-0.5 font-mono-tech text-[10.5px] font-extrabold uppercase border-2 border-[#091324]"
+                          style={{
+                            backgroundColor: theme.badgeBg,
+                            color: theme.badgeInk,
+                          }}
                         >
-                          <span
-                            className="w-1.5 h-1.5 mt-2 shrink-0"
-                            style={{ backgroundColor: 'var(--accent-primary)' }}
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-x-3.5 gap-y-1 pt-1 font-mono-tech text-[11px] text-[var(--ink-tertiary)]">
-                      {exp.tags.map((tag) => (
-                        <span key={tag} className="before:content-['#'] before:text-[var(--accent-primary)] before:mr-0.5">
-                          {tag}
+                          {exp.period}
                         </span>
-                      ))}
+                        <span className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--ink-tertiary)]">
+                          {exp.organization}
+                        </span>
+                      </div>
+
+                      <h3 className="font-brutal uppercase text-lg sm:text-2xl text-[var(--ink-primary)] leading-tight">
+                        {exp.role}
+                      </h3>
+
+                      <ul className="space-y-1.5">
+                        {exp.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="text-sm leading-relaxed text-[var(--ink-secondary)] flex items-start gap-2.5"
+                          >
+                            <span
+                              className="w-2 h-2 mt-2 shrink-0 border border-[#091324]"
+                              style={{ backgroundColor: theme.dotBg }}
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex flex-wrap gap-2 pt-1.5">
+                        {expMeta.tags.map((tag) => (
+                          <span key={tag} className="brutal-kbd">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Real Experience Evidence Photo Card */}
-                  <div className="lg:col-span-4">
-                    <button
-                      type="button"
-                      onClick={() => runViewTransition(() => setPreviewExp(exp))}
-                      aria-label={`Ampliar foto de ${exp.role}`}
-                      className="group relative w-full overflow-hidden border border-[var(--hairline-strong)] hover:border-[var(--accent-bright)] transition-colors bg-[var(--bg-surface)] block cursor-pointer text-left"
-                    >
-                      <div
-                        className="relative aspect-[16/10] w-full overflow-hidden"
-                        style={{ backgroundColor: exp.photoBg ?? '#071022' }}
+                    {/* Real Experience Evidence Photo Card */}
+                    <div className="lg:col-span-4">
+                      <button
+                        type="button"
+                        onClick={() => runViewTransition(() => setPreviewExpIdx(idx))}
+                        aria-label={`${t.zoomAria} ${exp.role}`}
+                        className="group relative w-full overflow-hidden border-2 border-[var(--brutal-border)] shadow-[4px_4px_0px_var(--brutal-shadow)] hover:border-[var(--accent-bright)] transition-all bg-[var(--bg-canvas)] block cursor-pointer text-left"
                       >
-                        <img
-                          src={exp.photo}
-                          alt={exp.photoAlt}
-                          className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 ${
-                            exp.photoFit === 'contain' ? 'object-contain p-3' : 'object-cover'
-                          }`}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-                        <span className="absolute top-2.5 right-2.5 w-7 h-7 flex items-center justify-center bg-[#061024]/80 border border-sky-400/35 text-sky-200 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <ZoomIn className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                      <div className="px-3.5 py-2 border-t border-[var(--hairline)] flex items-center justify-between gap-2">
-                        <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-secondary)] truncate">
-                          {exp.photoCaption}
-                        </span>
-                        <span className="font-mono-tech text-[10px] text-[var(--accent-bright)] shrink-0">
-                          Ampliar
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-                </article>
-              </BlurReveal>
-            ))}
+                        <div
+                          className="relative aspect-[16/10] w-full overflow-hidden"
+                          style={{ backgroundColor: expMeta.photoBg ?? '#071022' }}
+                        >
+                          <img
+                            src={expMeta.photo}
+                            alt={exp.photoCaption}
+                            className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 ${
+                              expMeta.photoFit === 'contain' ? 'object-contain p-3' : 'object-cover'
+                            }`}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-55 group-hover:opacity-35 transition-opacity" />
+                          <span className="absolute top-2 right-2 w-7 h-7 flex items-center justify-center bg-[#091324] border-2 border-[#e2be63] text-[#e2be63] opacity-0 group-hover:opacity-100 transition-opacity">
+                            <ZoomIn className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                        <div className="px-3 py-2 border-t-2 border-[var(--brutal-border)] flex items-center justify-between gap-2 bg-[var(--bg-elevated)]">
+                          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--ink-primary)] truncate">
+                            {exp.photoCaption}
+                          </span>
+                          <ArrowRight className={`w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform ${theme.arrow}`} />
+                        </div>
+                      </button>
+                    </div>
+                  </article>
+                </BlurReveal>
+              );
+            })}
           </div>
         </div>
 
         {/* ============================================================
-            2. CV CON FOTO PROFESIONAL + LINKEDIN
+            2. SIGNATURE GOLD CV PANEL + LINKEDIN CARD
             ============================================================ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <BlurReveal className="lg:col-span-7 border border-[var(--hairline-strong)] bg-[var(--bg-surface)] p-6 flex flex-col justify-between gap-5">
+          <BlurReveal className="lg:col-span-7 brutal-gold-panel p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div>
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-[var(--hairline)]">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b-2 border-[#091324]/25">
                 <div>
-                  <p className="font-mono-tech text-[10.5px] uppercase tracking-[0.18em] text-[var(--accent-primary)]">
-                    Currículum Vitae · PDF
-                  </p>
-                  <h3 className="font-serif-editorial font-bold text-2xl text-[var(--ink-primary)]">
-                    CV Profesional &amp; Versiones ATS
+                  <span className="inline-block px-2 py-0.5 bg-[#091324] text-[#e2be63] font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] mb-2">
+                    {t.cvEyebrow}
+                  </span>
+                  <h3 className="font-brutal uppercase text-2xl sm:text-3xl leading-none text-[#091324]">
+                    {t.cvHeading}
                   </h3>
                 </div>
                 <img
                   src="./images/matias-real.jpg"
-                  alt="Foto profesional de Matias Darío"
-                  className="w-12 h-14 object-cover object-top border border-[var(--accent-primary)] shrink-0"
+                  alt={PROFILE.fullName}
+                  className="w-14 h-16 object-cover object-top border-2 border-[#091324] shadow-[3px_3px_0px_#091324] shrink-0"
                 />
               </div>
 
+              {/* Keycap Version Selectors */}
               <div className="flex flex-wrap gap-2 mt-4">
                 {CV_TRACKS.map((track) => {
+                  const trackText = t.cvTracks.find((c) => c.id === track.id);
                   const active = track.id === selectedCv.id;
                   return (
                     <button
                       key={track.id}
                       type="button"
                       onClick={() => runViewTransition(() => setSelectedCvId(track.id))}
-                      className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1.5 font-mono-tech text-[11px] font-bold uppercase border-2 border-[#091324] transition-all cursor-pointer ${
                         active
-                          ? 'border-[var(--accent-primary)] text-white'
-                          : 'border-[var(--hairline)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)]'
+                          ? 'bg-[#091324] text-[#e2be63] shadow-[2px_2px_0px_rgba(9,19,36,0.4)] -translate-y-0.5'
+                          : 'bg-white text-[#091324] shadow-[2px_2px_0px_#091324] hover:bg-[#f4f7fc]'
                       }`}
-                      style={active ? { backgroundColor: 'var(--accent-primary)' } : undefined}
                     >
-                      {track.label}
+                      {trackText?.label ?? track.label}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="mt-4 p-3.5 border-l-2 border-[var(--accent-primary)] bg-[var(--bg-elevated)] flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display font-semibold text-sm text-[var(--ink-primary)]">
-                  {selectedCv.roleFocus}
+              <div className="mt-4 p-3.5 bg-white/90 border-2 border-[#091324] shadow-[3px_3px_0px_rgba(9,19,36,0.85)] flex flex-wrap items-center justify-between gap-2">
+                <span className="font-display font-bold text-sm text-[#091324]">
+                  {selectedCvText?.roleFocus ?? selectedCv.roleFocus}
                 </span>
                 {selectedCv.hasPhoto && (
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--accent-ochre)]">
-                    Con foto profesional
+                  <span className="px-2 py-0.5 bg-[#109e6d] text-white font-mono-tech text-[10px] font-bold uppercase border border-[#091324]">
+                    {t.cvPhotoBadge}
                   </span>
                 )}
               </div>
@@ -220,42 +281,43 @@ export function ExperienceSection() {
                 href={selectedCv.file}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ backgroundColor: 'var(--accent-primary)' }}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:brightness-110"
+                className="brutal-btn brutal-btn-dark px-5 py-2.5 text-xs sm:text-sm uppercase"
               >
                 <Eye className="w-4 h-4" />
-                Abrir PDF
+                {t.openPdf}
               </a>
               <a
                 href={selectedCv.file}
                 download
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold border border-[var(--hairline-strong)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                className="brutal-btn px-5 py-2.5 text-xs sm:text-sm uppercase bg-white text-[#091324] border-[#091324]"
               >
                 <Download className="w-4 h-4" />
-                Descargar
+                {t.downloadPdf}
               </a>
             </div>
           </BlurReveal>
 
           <BlurReveal
             delay={0.08}
-            className="lg:col-span-5 border border-[var(--hairline-strong)] bg-[var(--bg-surface)] p-6 flex flex-col justify-between gap-5"
+            className="lg:col-span-5 brutal-card brutal-card-sky p-6 flex flex-col justify-between gap-5"
           >
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-[var(--hairline)]">
-                <span className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">
-                  <Linkedin className="w-4 h-4" />
+              <div className="flex items-center justify-between pb-4 border-b-2 border-[var(--hairline-strong)]">
+                <span className="inline-flex items-center gap-2 font-mono-tech text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-sky)]">
+                  <span className="w-8 h-8 border-2 border-[var(--accent-sky)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--accent-sky)]">
+                    <Linkedin className="w-4 h-4" />
+                  </span>
                   LinkedIn
                 </span>
-                <span className="font-mono-tech text-[11px] text-[var(--ink-tertiary)]">
-                  {PROFILE.linkedinFollowers}
+                <span className="px-2 py-0.5 border-2 border-[var(--accent-sky)] bg-[var(--accent-sky-soft)] font-mono-tech text-[10.5px] font-bold text-[var(--accent-sky)]">
+                  {t.linkedinFollowers}
                 </span>
               </div>
-              <h3 className="font-serif-editorial font-bold text-xl text-[var(--ink-primary)] mt-4">
+              <h3 className="font-brutal uppercase text-xl text-[var(--ink-primary)] mt-4">
                 {PROFILE.fullName}
               </h3>
-              <p className="font-mono-tech text-xs leading-relaxed text-[var(--ink-secondary)] mt-2">
-                {PROFILE.linkedinHeadline}
+              <p className="font-mono-tech text-xs leading-relaxed text-[var(--ink-secondary)] mt-2.5">
+                {t.linkedinHeadline}
               </p>
             </div>
 
@@ -263,36 +325,35 @@ export function ExperienceSection() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-between px-4 py-2.5 border border-[var(--accent-primary)] text-sm font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white transition-colors"
+              className="brutal-btn brutal-btn-sky w-full justify-between px-4 py-3 text-sm uppercase"
             >
-              <span>Ver Perfil Optimizado</span>
+              <span>{t.viewLinkedin}</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </BlurReveal>
         </div>
 
         {/* ============================================================
-            3. CERTIFICACIONES E INSIGNIAS CLICKEABLES (Compact Rows)
+            3. CLICKABLE CERTIFICATIONS (Crimson Cyber · Cobalt AI · Emerald Pro)
             ============================================================ */}
         <div id="certificados" className="space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--accent-primary)] mb-1.5">
-                Credenciales &amp; Insignias Clickeables
+              <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-crimson-bright)] mb-2">
+                {t.certsEyebrow}
               </p>
-              <WordBlurHeading
-                text="Certificaciones verificadas"
-                as="h2"
-                className="font-serif-editorial font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-[var(--ink-primary)]"
-              />
+              <h2 className="font-brutal uppercase text-3xl sm:text-4xl leading-[1.04] text-[var(--ink-primary)]">
+                {t.certsPrefix}{' '}
+                <span className="brutal-sticker-crimson">{t.certsSticker}</span>
+              </h2>
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist">
               {[
-                { key: 'all', label: `Todas (${CERTIFICATES.length})` },
-                { key: 'ciberseguridad', label: 'Ciberseguridad' },
-                { key: 'ia-datos', label: 'IA & Datos' },
-                { key: 'profesional', label: 'Remoto' },
+                { key: 'all' as CertFilter, label: t.certTabs.all, activeClass: 'brutal-btn-blue' },
+                { key: 'ciberseguridad' as CertFilter, label: t.certTabs.cyber, activeClass: 'brutal-btn-crimson' },
+                { key: 'ia-datos' as CertFilter, label: t.certTabs.ai, activeClass: 'brutal-btn-blue' },
+                { key: 'profesional' as CertFilter, label: t.certTabs.pro, activeClass: 'brutal-btn-emerald' },
               ].map((tab) => {
                 const active = certFilter === tab.key;
                 return (
@@ -301,13 +362,12 @@ export function ExperienceSection() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => runViewTransition(() => setCertFilter(tab.key as CertFilter))}
-                    className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                    onClick={() => runViewTransition(() => setCertFilter(tab.key))}
+                    className={`brutal-btn px-3 py-1.5 font-mono-tech text-xs uppercase ${
                       active
-                        ? 'border-[var(--accent-primary)] text-white'
-                        : 'border-[var(--hairline)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)]'
+                        ? tab.activeClass
+                        : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
                     }`}
-                    style={active ? { backgroundColor: 'var(--accent-primary)' } : undefined}
                   >
                     {tab.label}
                   </button>
@@ -316,89 +376,101 @@ export function ExperienceSection() {
             </div>
           </div>
 
-          <div className="divide-y divide-[var(--hairline)] border-y border-[var(--hairline)]">
-            {filteredCerts.map((cert) => (
-              <div
-                key={cert.id}
-                className="py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center hover:bg-[var(--accent-soft)] transition-colors px-2.5 -mx-2.5"
-              >
-                <div className="lg:col-span-2 font-mono-tech text-xs text-[var(--ink-tertiary)]">
-                  {cert.date}
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredCerts.map((cert) => {
+              const cardAccent =
+                cert.category === 'ciberseguridad'
+                  ? 'brutal-card-crimson'
+                  : cert.category === 'profesional'
+                    ? 'brutal-card-emerald'
+                    : '';
+              const iconAccent =
+                cert.category === 'ciberseguridad'
+                  ? 'text-[var(--accent-crimson-bright)] border-[var(--accent-crimson)]'
+                  : cert.category === 'profesional'
+                    ? 'text-[var(--accent-emerald-bright)] border-[var(--accent-emerald)]'
+                    : 'text-[var(--accent-bright)] border-[var(--brutal-border)]';
 
-                <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-center gap-x-3 gap-y-0.5">
-                  <span className="inline-flex items-center gap-2 font-display font-semibold text-sm sm:text-[15px] text-[var(--ink-primary)]">
-                    <BadgeCheck className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
-                    {cert.title}
-                  </span>
-                  <span className="text-xs text-[var(--ink-tertiary)]">
-                    — {cert.issuer}
-                  </span>
-                </div>
+              return (
+                <div
+                  key={cert.id}
+                  className={`brutal-card brutal-card-interactive ${cardAccent} p-4 flex items-center justify-between gap-3.5 group`}
+                >
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className={`w-10 h-10 shrink-0 border-2 bg-[var(--bg-elevated)] shadow-[2px_2px_0px_var(--brutal-shadow)] flex items-center justify-center ${iconAccent}`}>
+                      <BadgeCheck className="w-5 h-5" strokeWidth={2.1} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-ochre-ink)]">
+                        {cert.date} · {cert.issuer}
+                      </p>
+                      <h3 className="font-display font-bold text-sm sm:text-[15px] text-[var(--ink-primary)] leading-snug mt-0.5">
+                        {cert.title}
+                      </h3>
+                    </div>
+                  </div>
 
-                <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
-                  {cert.credlyUrl && (
-                    <a
-                      href={cert.credlyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ backgroundColor: 'var(--accent-primary)' }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white hover:brightness-110"
-                    >
-                      <Award className="w-3.5 h-3.5" />
-                      Credly
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  )}
-                  {cert.fileUrl && (
-                    <button
-                      type="button"
-                      onClick={() => runViewTransition(() => setPreviewCert(cert))}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-[var(--hairline-strong)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      {cert.fileType === 'pdf' ? 'PDF' : 'Certificado'}
-                    </button>
-                  )}
-                  {cert.externalUrl && !cert.credlyUrl && !cert.fileUrl && (
-                    <a
-                      href={cert.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold border border-[var(--hairline-strong)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
-                    >
-                      LinkedIn
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+                    {cert.credlyUrl && (
+                      <a
+                        href={cert.credlyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="brutal-btn brutal-btn-gold px-2.5 py-1 font-mono-tech text-[10.5px] uppercase"
+                      >
+                        <Award className="w-3 h-3" />
+                        Credly
+                      </a>
+                    )}
+                    {cert.fileUrl && (
+                      <button
+                        type="button"
+                        onClick={() => runViewTransition(() => setPreviewCert(cert))}
+                        className="brutal-btn px-2.5 py-1 font-mono-tech text-[10.5px] uppercase bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+                      >
+                        <FileText className="w-3 h-3" />
+                        {cert.fileType === 'pdf' ? 'PDF' : t.viewCert}
+                      </button>
+                    )}
+                    {cert.externalUrl && !cert.credlyUrl && !cert.fileUrl && (
+                      <a
+                        href={cert.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="brutal-btn px-2.5 py-1 font-mono-tech text-[10.5px] uppercase bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+                      >
+                        LinkedIn
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
         {/* ============================================================
-            4. GALERÍA VISUAL DE EVENTOS, CONCURSOS Y SALIDAS (CON FOTOS REALES!)
+            4. VERIFIED EVENT GALLERY (Gold Contests · Crimson Talks · Emerald Visits)
             ============================================================ */}
         <div id="eventos" className="space-y-7 pt-4">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--accent-primary)] mb-1.5">
-                Galería Verificada · LinkedIn
+              <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-violet-bright)] mb-2">
+                {t.eventsEyebrow}
               </p>
-              <WordBlurHeading
-                text="Eventos, concursos, ponencias y salidas"
-                as="h2"
-                className="font-serif-editorial font-bold text-3xl sm:text-4xl tracking-[-0.02em] text-[var(--ink-primary)]"
-              />
+              <h2 className="font-brutal uppercase text-3xl sm:text-4xl leading-[1.04] text-[var(--ink-primary)]">
+                {t.eventsPrefix}{' '}
+                <span className="brutal-sticker-emerald">{t.eventsSticker}</span>
+              </h2>
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist">
               {[
-                { key: 'all', label: `Todos (${LINKEDIN_EVENTS.length})` },
-                { key: 'concurso', label: 'Concursos' },
-                { key: 'ponencia', label: 'Ponencias' },
-                { key: 'conferencia-salida', label: 'Salidas & Conf.' },
+                { key: 'all' as EventFilter, label: t.eventTabs.all, activeClass: 'brutal-btn-blue' },
+                { key: 'concurso' as EventFilter, label: t.eventTabs.contests, activeClass: 'brutal-btn-gold' },
+                { key: 'ponencia' as EventFilter, label: t.eventTabs.talks, activeClass: 'brutal-btn-crimson' },
+                { key: 'conferencia-salida' as EventFilter, label: t.eventTabs.visits, activeClass: 'brutal-btn-emerald' },
               ].map((tab) => {
                 const active = eventFilter === tab.key;
                 return (
@@ -407,13 +479,12 @@ export function ExperienceSection() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => runViewTransition(() => setEventFilter(tab.key as EventFilter))}
-                    className={`px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                    onClick={() => runViewTransition(() => setEventFilter(tab.key))}
+                    className={`brutal-btn px-3 py-1.5 font-mono-tech text-xs uppercase ${
                       active
-                        ? 'border-[var(--accent-primary)] text-white'
-                        : 'border-[var(--hairline)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)]'
+                        ? tab.activeClass
+                        : 'bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
                     }`}
-                    style={active ? { backgroundColor: 'var(--accent-primary)' } : undefined}
                   >
                     {tab.label}
                   </button>
@@ -423,104 +494,121 @@ export function ExperienceSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {filteredEvents.map((ev, idx) => (
-              <BlurReveal
-                key={ev.id}
-                delay={(idx % 4) * 0.06}
-                className="group border border-[var(--hairline-strong)] bg-[var(--bg-surface)] flex flex-col justify-between overflow-hidden hover:border-[var(--accent-primary)] transition-colors"
-              >
-                <div>
-                  {/* Real Event Photograph */}
-                  <button
-                    type="button"
-                    onClick={() => runViewTransition(() => setPreviewEvent(ev))}
-                    aria-label={`Ampliar foto de ${ev.title}`}
-                    className="relative aspect-[16/11] w-full overflow-hidden bg-[#081224] block cursor-pointer border-b border-[var(--hairline)]"
-                  >
-                    <img
-                      src={ev.photo}
-                      alt={ev.title}
-                      style={{ objectPosition: ev.photoPosition ?? 'center' }}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
-                    <span className="absolute top-2.5 left-2.5 px-2 py-0.5 font-mono-tech text-[10px] uppercase tracking-[0.12em] bg-[#061024]/85 text-sky-300 border border-sky-400/35">
-                      {ev.typeLabel}
-                    </span>
-                    <span className="absolute bottom-2 right-2 w-7 h-7 flex items-center justify-center bg-black/70 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ZoomIn className="w-3.5 h-3.5" />
-                    </span>
-                  </button>
+            {filteredEvents.map((ev, idx) => {
+              const evText = t.events[ev.id];
+              const cardClass =
+                ev.type === 'ponencia'
+                  ? 'brutal-card-crimson'
+                  : ev.type === 'conferencia-salida'
+                    ? 'brutal-card-emerald'
+                    : 'brutal-card-gold';
+              const tagStyle =
+                ev.type === 'ponencia'
+                  ? { backgroundColor: '#e5484d', color: '#ffffff' }
+                  : ev.type === 'conferencia-salida'
+                    ? { backgroundColor: '#19b880', color: '#06140f' }
+                    : { backgroundColor: '#e2be63', color: '#091324' };
 
-                  <div className="p-4">
-                    <div className="flex items-center justify-between font-mono-tech text-[10.5px] text-[var(--ink-tertiary)] mb-1.5">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="w-3 h-3 text-[var(--accent-primary)]" />
-                        {ev.date}
+              return (
+                <BlurReveal
+                  key={ev.id}
+                  delay={(idx % 4) * 0.06}
+                  className={`group brutal-card brutal-card-interactive ${cardClass} flex flex-col justify-between overflow-hidden`}
+                >
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => runViewTransition(() => setPreviewEvent(ev))}
+                      aria-label={`${t.zoomAria} ${evText?.title ?? ev.title}`}
+                      className="relative aspect-[16/11] w-full overflow-hidden bg-[#081224] block cursor-pointer border-b-2 border-[var(--brutal-border)]"
+                    >
+                      <img
+                        src={ev.photo}
+                        alt={evText?.title ?? ev.title}
+                        style={{ objectPosition: ev.photoPosition ?? 'center' }}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
+                      <span
+                        className="absolute top-2.5 left-2.5 px-2 py-0.5 font-mono-tech text-[10px] font-bold uppercase tracking-[0.08em] border-2 border-[#091324]"
+                        style={tagStyle}
+                      >
+                        {evText?.typeLabel ?? ev.typeLabel}
                       </span>
-                      <span className="truncate ml-2">{ev.location}</span>
+                      <span className="absolute bottom-2 right-2 w-7 h-7 flex items-center justify-center bg-[#091324] border-2 border-[#e2be63] text-[#e2be63] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                      </span>
+                    </button>
+
+                    <div className="p-4">
+                      <div className="flex items-center justify-between font-mono-tech text-[10.5px] text-[var(--ink-tertiary)] mb-1.5">
+                        <span className="inline-flex items-center gap-1 font-semibold">
+                          <Calendar className="w-3 h-3 text-[var(--accent-bright)]" />
+                          {evText?.date ?? ev.date}
+                        </span>
+                        <span className="truncate ml-2">{ev.location}</span>
+                      </div>
+
+                      <h3 className="font-display font-bold text-[15px] text-[var(--ink-primary)] leading-snug group-hover:text-[var(--accent-bright)] transition-colors">
+                        {evText?.title ?? ev.title}
+                      </h3>
+
+                      <p className="font-mono-tech text-[11px] font-semibold text-[var(--accent-ochre-ink)] mt-1">
+                        {evText?.highlight ?? ev.highlight}
+                      </p>
+
+                      <p className="text-xs leading-relaxed text-[var(--ink-secondary)] mt-2">
+                        {evText?.summary ?? ev.summary}
+                      </p>
                     </div>
-
-                    <h3 className="font-display font-bold text-[15px] text-[var(--ink-primary)] leading-snug group-hover:text-[var(--accent-primary)] transition-colors">
-                      {ev.title}
-                    </h3>
-
-                    <p className="font-mono-tech text-[11px] text-[var(--accent-ochre)] mt-1">
-                      {ev.highlight}
-                    </p>
-
-                    <p className="text-xs leading-relaxed text-[var(--ink-secondary)] mt-2">
-                      {ev.summary}
-                    </p>
                   </div>
-                </div>
 
-                <div className="px-4 py-2.5 border-t border-[var(--hairline)] flex items-center justify-between text-[11px] font-mono-tech">
-                  <span className="inline-flex items-center gap-1 text-[var(--ink-tertiary)] truncate">
-                    <MapPin className="w-3 h-3 shrink-0 text-[var(--accent-primary)]" />
-                    {ev.location}
-                  </span>
-                  <a
-                    href={ev.postUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 text-[var(--accent-primary)] font-semibold hover:underline shrink-0 ml-2"
-                  >
-                    Post
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
-                </div>
-              </BlurReveal>
-            ))}
+                  <div className="px-4 py-2.5 border-t-2 border-[var(--brutal-border-soft)] flex items-center justify-between text-[11px] font-mono-tech bg-[var(--bg-elevated)]/60">
+                    <span className="inline-flex items-center gap-1 text-[var(--ink-tertiary)] truncate">
+                      <MapPin className="w-3 h-3 shrink-0 text-[var(--accent-emerald-bright)]" />
+                      {ev.location}
+                    </span>
+                    <a
+                      href={ev.postUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 text-[var(--accent-bright)] font-bold hover:underline shrink-0 ml-2 uppercase"
+                    >
+                      {t.postLink}
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  </div>
+                </BlurReveal>
+              );
+            })}
           </div>
         </div>
 
         {/* ============================================================
-            5. STACK TECNOLÓGICO (Compact 4-Col Matrix)
+            5. TECHNICAL STACK (Cobalt · Emerald · Crimson · Gold Boxes)
             ============================================================ */}
-        <div className="pt-6 border-t border-[var(--hairline)]">
-          <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--accent-primary)] mb-5">
-            Stack Técnico
+        <div className="pt-4">
+          <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-sky)] mb-4">
+            {t.stackEyebrow}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[var(--hairline)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--hairline)]">
-            {TECH_STACK.map((group) => (
-              <div key={group.group} className="py-5 lg:px-5 first:lg:pl-0 last:lg:pr-0">
-                <h4 className="font-display font-bold text-sm text-[var(--ink-primary)] pb-2.5 border-b border-[var(--hairline)] mb-3">
-                  {group.group}
-                </h4>
-                <ul className="space-y-1.5">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="font-mono-tech text-xs text-[var(--ink-secondary)] flex items-center gap-2"
-                    >
-                      <span className="w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: 'var(--accent-primary)' }} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {TECH_STACK.map((group, idx) => {
+              const theme = STACK_THEMES[idx % STACK_THEMES.length];
+              return (
+                <div key={group.group} className={`brutal-card ${theme.card} p-4`}>
+                  <h4 className={`font-brutal uppercase text-xs tracking-wide pb-2.5 border-b-2 border-[var(--hairline-strong)] mb-3 ${theme.title}`}>
+                    {t.stackGroups[idx] ?? group.group}
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <span key={item} className="brutal-kbd">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -532,7 +620,7 @@ export function ExperienceSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
             onClick={() => runViewTransition(() => setPreviewCert(null))}
             role="dialog"
             aria-modal="true"
@@ -541,17 +629,16 @@ export function ExperienceSection() {
               initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--hairline-strong)' }}
-              className="w-full max-w-4xl max-h-[90vh] border flex flex-col overflow-hidden shadow-2xl"
+              className="w-full max-w-4xl max-h-[90vh] brutal-card flex flex-col overflow-hidden"
             >
-              <div className="p-4 border-b border-[var(--hairline)] flex items-center justify-between gap-4">
+              <div className="p-4 border-b-2 border-[var(--brutal-border)] flex items-center justify-between gap-4 bg-[var(--bg-elevated)]">
                 <div>
-                  <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[var(--accent-primary)]">
+                  <p className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-bright)]">
                     {previewCert.issuer} · {previewCert.date}
                   </p>
-                  <h4 className="font-serif-editorial font-bold text-lg text-[var(--ink-primary)]">
+                  <h4 className="font-brutal uppercase text-lg text-[var(--ink-primary)]">
                     {previewCert.title}
                   </h4>
                 </div>
@@ -561,8 +648,7 @@ export function ExperienceSection() {
                       href={previewCert.credlyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ backgroundColor: 'var(--accent-primary)' }}
-                      className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white"
+                      className="hidden sm:inline-flex brutal-btn brutal-btn-gold px-3 py-1.5 text-xs uppercase"
                     >
                       Credly
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -571,8 +657,8 @@ export function ExperienceSection() {
                   <button
                     type="button"
                     onClick={() => runViewTransition(() => setPreviewCert(null))}
-                    aria-label="Cerrar"
-                    className="w-8 h-8 flex items-center justify-center border border-[var(--hairline)] text-[var(--ink-primary)] cursor-pointer"
+                    aria-label={t.closeLabel}
+                    className="brutal-btn w-9 h-9 bg-[var(--bg-surface)] text-[var(--ink-primary)]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -597,7 +683,7 @@ export function ExperienceSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
             onClick={() => runViewTransition(() => setPreviewEvent(null))}
             role="dialog"
             aria-modal="true"
@@ -606,44 +692,44 @@ export function ExperienceSection() {
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--hairline-strong)' }}
-              className="w-full max-w-3xl border overflow-hidden shadow-2xl"
+              className="w-full max-w-3xl brutal-card overflow-hidden"
             >
               <div className="bg-black flex items-center justify-center max-h-[65vh] overflow-hidden">
                 <img
                   src={previewEvent.photo}
-                  alt={previewEvent.title}
+                  alt={previewEventText?.title ?? previewEvent.title}
                   className="max-h-[65vh] w-full object-contain"
                 />
               </div>
-              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--hairline)]">
+              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t-2 border-[var(--brutal-border)] bg-[var(--bg-surface)]">
                 <div>
-                  <p className="font-mono-tech text-[11px] text-[var(--accent-primary)] uppercase tracking-[0.14em]">
-                    {previewEvent.typeLabel} · {previewEvent.date} · {previewEvent.location}
+                  <p className="font-mono-tech text-[11px] font-bold text-[var(--accent-bright)] uppercase tracking-[0.14em]">
+                    {previewEventText?.typeLabel ?? previewEvent.typeLabel} · {previewEventText?.date ?? previewEvent.date} · {previewEvent.location}
                   </p>
-                  <h4 className="font-serif-editorial font-bold text-xl text-[var(--ink-primary)] mt-0.5">
-                    {previewEvent.title}
+                  <h4 className="font-brutal uppercase text-xl text-[var(--ink-primary)] mt-0.5">
+                    {previewEventText?.title ?? previewEvent.title}
                   </h4>
-                  <p className="text-sm text-[var(--ink-secondary)] mt-1">{previewEvent.summary}</p>
+                  <p className="text-sm text-[var(--ink-secondary)] mt-1">
+                    {previewEventText?.summary ?? previewEvent.summary}
+                  </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <a
                     href={previewEvent.postUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ backgroundColor: 'var(--accent-primary)' }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white"
+                    className="brutal-btn brutal-btn-gold px-4 py-2 text-xs uppercase"
                   >
-                    Ver en LinkedIn
+                    {t.viewOnLinkedin}
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                   <button
                     type="button"
                     onClick={() => runViewTransition(() => setPreviewEvent(null))}
-                    aria-label="Cerrar foto"
-                    className="w-9 h-9 flex items-center justify-center border border-[var(--hairline)] text-[var(--ink-primary)] cursor-pointer"
+                    aria-label={t.closeLabel}
+                    className="brutal-btn w-9 h-9 bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -653,15 +739,16 @@ export function ExperienceSection() {
           </motion.div>
         )}
       </AnimatePresence>
+
       {/* EXPERIENCE EVIDENCE PHOTO LIGHTBOX MODAL */}
       <AnimatePresence>
-        {previewExp && (
+        {previewExpMeta && previewExpText && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-            onClick={() => runViewTransition(() => setPreviewExp(null))}
+            className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
+            onClick={() => runViewTransition(() => setPreviewExpIdx(null))}
             role="dialog"
             aria-modal="true"
           >
@@ -669,38 +756,37 @@ export function ExperienceSection() {
               initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--hairline-strong)' }}
-              className="w-full max-w-3xl border overflow-hidden shadow-2xl"
+              className="w-full max-w-3xl brutal-card overflow-hidden"
             >
               <div
                 className="flex items-center justify-center max-h-[68vh] overflow-hidden"
-                style={{ backgroundColor: previewExp.photoBg ?? '#050b16' }}
+                style={{ backgroundColor: previewExpMeta.photoBg ?? '#050b16' }}
               >
                 <img
-                  src={previewExp.photo}
-                  alt={previewExp.photoAlt}
+                  src={previewExpMeta.photo}
+                  alt={previewExpText.photoCaption}
                   className="max-h-[68vh] w-full object-contain"
                 />
               </div>
-              <div className="p-5 flex items-center justify-between gap-4 border-t border-[var(--hairline)]">
+              <div className="p-5 flex items-center justify-between gap-4 border-t-2 border-[var(--brutal-border)] bg-[var(--bg-surface)]">
                 <div>
-                  <p className="font-mono-tech text-[11px] text-[var(--accent-bright)] uppercase tracking-[0.14em]">
-                    {previewExp.period} · {previewExp.organization}
+                  <p className="font-mono-tech text-[11px] font-bold text-[var(--accent-bright)] uppercase tracking-[0.14em]">
+                    {previewExpText.period} · {previewExpText.organization}
                   </p>
-                  <h4 className="font-serif-editorial font-bold text-xl text-[var(--ink-primary)] mt-0.5">
-                    {previewExp.role}
+                  <h4 className="font-brutal uppercase text-xl text-[var(--ink-primary)] mt-0.5">
+                    {previewExpText.role}
                   </h4>
                   <p className="text-xs sm:text-sm text-[var(--ink-secondary)] mt-0.5">
-                    {previewExp.photoCaption}
+                    {previewExpText.photoCaption}
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => runViewTransition(() => setPreviewExp(null))}
-                  aria-label="Cerrar imagen"
-                  className="w-9 h-9 shrink-0 flex items-center justify-center border border-[var(--hairline)] text-[var(--ink-primary)] cursor-pointer"
+                  onClick={() => runViewTransition(() => setPreviewExpIdx(null))}
+                  aria-label={t.closeLabel}
+                  className="brutal-btn w-9 h-9 shrink-0 bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                 >
                   <X className="w-4 h-4" />
                 </button>
