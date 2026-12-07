@@ -14,7 +14,7 @@ export function BlurReveal({
   children,
   className = '',
   delay = 0,
-  y = 24,
+  y = 20,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -23,10 +23,10 @@ export function BlurReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: false, amount: 0.12 }}
-      transition={{ duration: 0.58, delay, ease: EDITORIAL_EASE }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 'some' }}
+      transition={{ duration: 0.48, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -99,26 +99,26 @@ export function SymmetricalSectionDivider({ label }: { label?: string }) {
   const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.25, 1, 1]);
 
   return (
-    <div ref={ref} className="max-w-6xl mx-auto px-5 md:px-8 py-3 flex items-center gap-4">
+    <div ref={ref} className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 py-2.5 sm:py-3 flex items-center gap-3 sm:gap-4">
       <motion.div
         style={{ scaleX, opacity, transformOrigin: '100% 50%' }}
-        className="flex-1 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--accent-primary)] to-[var(--accent-bright)]"
+        className="flex-1 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--ink-tertiary)] to-[var(--ink-primary)] opacity-70"
       />
       <motion.div
         style={{ opacity }}
         className="flex items-center gap-2 shrink-0"
       >
-        <span className="w-2 h-2 rotate-45 bg-[var(--accent-bright)]" />
+        <span className="w-1.5 h-1.5 rotate-45 bg-[var(--ink-primary)]" />
         {label && (
-          <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--accent-bright)]">
+          <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--ink-secondary)]">
             {label}
           </span>
         )}
-        <span className="w-2 h-2 rotate-45 bg-[var(--accent-ochre)]" />
+        <span className="w-1.5 h-1.5 rotate-45 bg-[var(--ink-tertiary)]" />
       </motion.div>
       <motion.div
         style={{ scaleX, opacity, transformOrigin: '0% 50%' }}
-        className="flex-1 h-[1.5px] bg-gradient-to-l from-transparent via-[var(--accent-primary)] to-[var(--accent-ochre)]"
+        className="flex-1 h-[1.5px] bg-gradient-to-l from-transparent via-[var(--ink-tertiary)] to-[var(--ink-primary)] opacity-70"
       />
     </div>
   );

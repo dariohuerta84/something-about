@@ -57,7 +57,21 @@ export interface CvTrack {
   label: string;
   roleFocus: string;
   file: string;
+  fileEn: string;
   hasPhoto?: boolean;
+}
+
+export function getPrimaryCvUrl(lang: 'en' | 'fr' | 'pt' | 'es'): string {
+  return lang === 'es'
+    ? './cv/CV_Matias_Huerta_UPCH_Foto.pdf'
+    : './cv/CV_Matias_Huerta_General_EN.pdf';
+}
+
+export function getCvTrackFile(
+  track: CvTrack,
+  lang: 'en' | 'fr' | 'pt' | 'es'
+): string {
+  return lang === 'es' ? track.file : track.fileEn;
 }
 
 export const PROFILE = {
@@ -69,7 +83,6 @@ export const PROFILE = {
   email: 'matihuerta.c@gmail.com',
   phone: '+51 954 636 733',
   linkedinUrl: 'https://www.linkedin.com/in/matias-dario-huerta-cruz-76b059355/',
-  linkedinFollowers: '973 seguidores · 500+ contactos',
   linkedinHeadline:
     'Ethical Hacker & Ciberseguridad | Pentesting, Linux Hardening, Docker | Ing. Informática @ UPCH | L.I.A.',
   githubUrl: 'https://github.com/dariohuerta84',
@@ -296,6 +309,7 @@ export const CV_TRACKS: CvTrack[] = [
     label: 'CV con Foto',
     roleFocus: 'Ingeniería Informática · IA, Full-Stack & Ciberseguridad',
     file: './cv/CV_Matias_Huerta_UPCH_Foto.pdf',
+    fileEn: './cv/CV_Matias_Huerta_General_EN.pdf',
     hasPhoto: true,
   },
   {
@@ -303,24 +317,28 @@ export const CV_TRACKS: CvTrack[] = [
     label: 'ATS · IA & ML',
     roleFocus: 'Practicante de IA, LLMs & Visión 3D',
     file: './cv/CV_Matias_Huerta_IA.pdf',
+    fileEn: './cv/CV_Matias_Huerta_IA_EN.pdf',
   },
   {
     id: 'software',
     label: 'ATS · Full-Stack',
     roleFocus: 'Practicante de Ingeniería de Software',
     file: './cv/CV_Matias_Huerta_Software.pdf',
+    fileEn: './cv/CV_Matias_Huerta_Software_EN.pdf',
   },
   {
     id: 'ciber',
     label: 'ATS · Ciberseguridad',
     roleFocus: 'Practicante Blue Team / Ethical Hacking',
     file: './cv/CV_Matias_Huerta_Ciberseguridad.pdf',
+    fileEn: './cv/CV_Matias_Huerta_Ciberseguridad_EN.pdf',
   },
   {
     id: 'investigacion',
     label: 'ATS · I+D / Becas',
     roleFocus: 'Investigación & Pasantías Internacionales',
     file: './cv/CV_Matias_Huerta_Investigacion.pdf',
+    fileEn: './cv/CV_Matias_Huerta_Investigacion_EN.pdf',
   },
 ];
 
@@ -744,7 +762,7 @@ export const TECH_STACK = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'moises-meza',
-    author: 'Prof. Moisés Meza',
+    author: 'Prof. Moisés Stevend Meza Rodríguez',
     role: 'Docente e Investigador · L.I.A. UPCH',
     quote:
       'Tanto como alumno y como rotante brindó bastante apoyo tanto en investigación como en el desarrollo de proyectos con criterio óptimo.',
@@ -752,7 +770,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'luis-valenzuela',
-    author: 'Luis Valenzuela',
+    author: 'Luis Martín Valenzuela Valer',
     role: 'Compañero · Backend & Seguridad',
     quote:
       'Darío destaca por su solidez en desarrollo backend y su rigor al validar vulnerabilidades mediante pruebas controladas de explotación. Comunica con claridad el impacto de sus hallazgos y ayuda al equipo a priorizar las correcciones.',
@@ -760,7 +778,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'victor-rivera',
-    author: 'Víctor Rivera',
+    author: 'Víctor Daniel Rivera De la Torre',
     role: 'Compañero de Proyectos · UPCH',
     quote:
       'Tuve la oportunidad de trabajar con Darío en varios proyectos; puedo recalcar su disponibilidad para conseguir siempre la mejor versión posible de cualquier trabajo. Darío siempre es un participante dispuesto a quedarse una hora de más perfeccionando el entregable.',
@@ -768,19 +786,19 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 'juan-diego',
-    author: 'Juan Diego',
+    author: 'Juan Diego López Vega',
     role: 'Compañero de Carrera · UPCH',
     quote:
       'Es un compañero responsable, comprometido y creativo, que demuestra una gran disposición para aprender y trabajar en equipo. Destaco su dedicación y esfuerzo por obtener buenos resultados en cada proyecto.',
-    initials: 'JD',
+    initials: 'JL',
   },
   {
     id: 'tomas-mogollon',
-    author: 'Tomás Mogollón',
+    author: 'Tomás Del Castillo Mogollón',
     role: 'Compañero de Equipo · UPCH',
     quote:
       'Darío es un compañero de equipo excelente. Su capacidad de resolver problemas siempre marca la diferencia.',
-    initials: 'TM',
+    initials: 'TD',
   },
 ];
 

@@ -1,12 +1,15 @@
 import { useRef, useState, type FormEvent } from 'react';
 import {
+  AlertCircle,
   ArrowRight,
   ArrowUpRight,
   Check,
+  CheckCircle2,
   Copy,
   Download,
   Github,
   Linkedin,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -15,6 +18,7 @@ import {
   Trophy,
 } from 'lucide-react';
 import {
+  getPrimaryCvUrl,
   PROFILE,
   TESTIMONIALS,
 } from '../data/portfolioData';
@@ -53,7 +57,8 @@ export function ContactsSection() {
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [sentHint, setSentHint] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
   const handleCopyEmail = async () => {
     try {
@@ -65,17 +70,59 @@ export function ContactsSection() {
     }
   };
 
-  const handleCompose = (e: FormEvent) => {
-    e.preventDefault();
+  const buildMailtoHref = () => {
     const subject = encodeURIComponent(
-      `${t.mailSubjectPrefix} — ${senderName || 'Visitor'}`
+      `${t.mailSubjectPrefix}${senderName || 'Visitor'}`
     );
     const body = encodeURIComponent(
       `${t.mailGreeting}\n\n${message}\n\n${t.mailRegards}\n${senderName}${senderEmail ? `\n(${senderEmail})` : ''}`
     );
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    setSentHint(true);
-    setTimeout(() => setSentHint(false), 4000);
+    return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (honeypot.trim() !== '') {
+      // Silent honeypot drop for bots
+      setFormStatus('success');
+      return;
+    }
+
+    setFormStatus('sending');
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: senderName.trim(),
+          email: senderEmail.trim(),
+          message: message.trim(),
+          _subject: `${t.mailSubjectPrefix}${senderName.trim()}`,
+          _replyto: senderEmail.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (data.success === 'true' || data.success === true) {
+        setFormStatus('success');
+        setSenderName('');
+        setSenderEmail('');
+        setMessage('');
+      } else {
+        throw new Error('Relay returned unsuccessful status');
+      }
+    } catch {
+      setFormStatus('error');
+    }
   };
 
   return (
@@ -83,8 +130,8 @@ export function ContactsSection() {
       {/* ============================================================
           CONTACTS (#contacts): TESTIMONIALS & RECOGNITIONS
           ============================================================ */}
-      <section id="contacts" className="py-16 md:py-22">
-        <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-18">
+      <section id="contacts" className="py-12 sm:py-16 md:py-22">
+        <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 space-y-12 sm:space-y-18">
           <div>
             <div className="mb-10">
               <BlurReveal>
@@ -182,12 +229,12 @@ export function ContactsSection() {
       <section
         ref={directRef}
         id="direct"
-        className="relative py-18 md:py-24 border-t-2 border-[var(--hairline)] overflow-x-clip"
+        className="relative py-14 sm:py-18 md:py-24 border-t-2 border-[var(--hairline)] overflow-x-clip"
       >
-        {/* Interactive Cursor-Repulsion Particle Field in the Final Section */}
+        {/* Interactive Monochrome Cursor-Repulsion Particle Field in the Final Section */}
         <HeroParticlesCanvas sectionRef={directRef} variant="direct" />
 
-        <div className="max-w-6xl mx-auto px-5 md:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Left Column: Gold Direct Banner + Multi-Accent Quick Channel Rows */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <BlurReveal className="brutal-gold-panel p-6 flex flex-col justify-between gap-5">
@@ -220,16 +267,16 @@ export function ContactsSection() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="brutal-btn brutal-btn-dark px-3.5 py-2 font-mono-tech text-xs uppercase"
+                  className="brutal-btn brutal-btn-dark px-3 sm:px-3.5 py-2 font-mono-tech text-[11px] sm:text-xs uppercase max-w-full break-all"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-[#34d399]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#34d399] shrink-0" /> : <Copy className="w-3.5 h-3.5 shrink-0" />}
                   {copied ? t.copiedEmail : PROFILE.email}
                 </button>
                 <a
-                  href="./cv/CV_Matias_Huerta_UPCH_Foto.pdf"
+                  href={getPrimaryCvUrl(lang)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="brutal-btn px-3.5 py-2 font-mono-tech text-xs uppercase bg-white text-[#091324] border-[#091324]"
+                  className="brutal-btn px-3.5 py-2 font-mono-tech text-[11px] sm:text-xs uppercase bg-white text-[#09090b] border-[#09090b]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   CV PDF
@@ -287,12 +334,23 @@ export function ContactsSection() {
             </div>
           </div>
 
-          {/* Right Column: Neo-Brutalist Direct Message Form */}
+          {/* Right Column: Neo-Brutalist Real Direct Message Form (FormSubmit AJAX) */}
           <BlurReveal
             delay={0.08}
             className="lg:col-span-7 brutal-card brutal-card-emerald p-6 sm:p-7 flex flex-col justify-between"
           >
-            <form onSubmit={handleCompose} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Silent anti-spam honeypot */}
+              <input
+                type="text"
+                name="_honey"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="flex items-center justify-between border-b-2 border-[var(--hairline-strong)] pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <span className="w-8 h-8 border-2 border-[var(--accent-emerald)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--accent-emerald-bright)]">
@@ -323,7 +381,7 @@ export function ContactsSection() {
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder={t.namePlaceholder}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border-2 border-[var(--brutal-border)] shadow-[2px_2px_0px_var(--brutal-shadow)] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:border-[var(--accent-emerald)]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[var(--bg-canvas)] border-2 border-[var(--brutal-border)] shadow-[2px_2px_0px_var(--brutal-shadow)] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:border-[var(--accent-emerald)]"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -337,7 +395,7 @@ export function ContactsSection() {
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
                     placeholder={t.emailPlaceholder}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border-2 border-[var(--brutal-border)] shadow-[2px_2px_0px_var(--brutal-shadow)] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:border-[var(--accent-emerald)]"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[var(--bg-canvas)] border-2 border-[var(--brutal-border)] shadow-[2px_2px_0px_var(--brutal-shadow)] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:border-[var(--accent-emerald)]"
                   />
                 </div>
               </div>
@@ -353,22 +411,48 @@ export function ContactsSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.msgPlaceholder}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border-2 border-[var(--brutal-border)] shadow-[2px_2px_0px_var(--brutal-shadow)] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:border-[var(--accent-emerald)] resize-y"
+                  className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[var(--bg-canvas)] border-2 border-[var(--brutal-border)] shadow-[2px_2px_0px_var(--brutal-shadow)] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:border-[var(--accent-emerald)] resize-y"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 <button
                   type="submit"
-                  className="brutal-btn brutal-btn-emerald px-6 py-2.5 text-xs sm:text-sm uppercase tracking-[0.05em]"
+                  disabled={formStatus === 'sending'}
+                  className="brutal-btn brutal-btn-emerald w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs sm:text-sm uppercase tracking-[0.05em] disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-4 h-4" />
-                  {t.sendBtn}
+                  {formStatus === 'sending' ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="w-4 h-4" />
+                  )}
+                  {formStatus === 'sending' ? t.sendingBtn : t.sendBtn}
                 </button>
-                {sentHint && (
-                  <span className="font-mono-tech text-xs font-bold text-[var(--accent-emerald-bright)]">
-                    {t.draftReady}
-                  </span>
+
+                {formStatus === 'success' && (
+                  <div
+                    role="status"
+                    className="inline-flex items-center gap-2 px-3 py-2 border-2 border-[var(--accent-emerald)] bg-[var(--accent-emerald-soft)] font-mono-tech text-xs font-bold text-[var(--accent-emerald-bright)]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 shrink-0" />
+                    <span>{t.sentSuccess}</span>
+                  </div>
+                )}
+
+                {formStatus === 'error' && (
+                  <div
+                    role="alert"
+                    className="inline-flex flex-wrap items-center gap-2 px-3 py-2 border-2 border-[var(--accent-crimson)] bg-[var(--accent-crimson-soft)] font-mono-tech text-xs font-bold text-[var(--accent-crimson-bright)]"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{t.sentError}</span>
+                    <a
+                      href={buildMailtoHref()}
+                      className="underline text-[var(--ink-primary)] hover:text-[var(--accent-sky)]"
+                    >
+                      {t.fallbackMailto}
+                    </a>
+                  </div>
                 )}
               </div>
             </form>
@@ -393,7 +477,7 @@ export function ContactsSection() {
             </span>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-4 font-mono-tech text-xs font-bold uppercase text-[var(--ink-secondary)]">
+          <nav className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2 font-mono-tech text-xs font-bold uppercase text-[var(--ink-secondary)]">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}

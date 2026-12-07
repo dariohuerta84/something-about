@@ -99,7 +99,7 @@ function AnimatedProjectVisual({
   simColor: string;
 }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-[var(--brutal-border)] bg-[#071022]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-[var(--brutal-border)] bg-[var(--project-stage-bg)]">
       <svg
         viewBox="0 0 640 400"
         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
@@ -107,7 +107,7 @@ function AnimatedProjectVisual({
       >
         <defs>
           <pattern id={`pgrid-${project.id}`} width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#60a5fa" strokeOpacity="0.11" strokeWidth="1" />
+            <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" strokeOpacity="0.085" strokeWidth="1" />
           </pattern>
           <linearGradient id={`beam-${project.id}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
@@ -125,7 +125,7 @@ function AnimatedProjectVisual({
         {/* 01 · MyLeenTo3 */}
         {project.id === 'myleento3' && (
           <g>
-            <rect x="40" y="166" width="56" height="48" rx="5" fill="#0d1e3d" stroke="#56b4ff" strokeWidth="1.8" />
+            <rect x="40" y="166" width="56" height="48" rx="5" fill="#24242c" stroke="#56b4ff" strokeWidth="1.8" />
             <g transform="translate(68, 190)">
               <circle cx="0" cy="0" r="14" fill="none" stroke="#e2be63" strokeWidth="1.8" />
               <circle cx="0" cy="0" r="7" fill="#56b4ff" fillOpacity="0.28" className="anim-pulse" />
@@ -202,7 +202,7 @@ function AnimatedProjectVisual({
                   );
                 })}
               </g>
-              <circle cx="0" cy="0" r="22" fill="#0b1a36" stroke="#e2be63" strokeOpacity="0.65" />
+              <circle cx="0" cy="0" r="22" fill="#202027" stroke="#e2be63" strokeOpacity="0.65" />
               <text x="0" y="4" textAnchor="middle" fill="#e2be63" fontFamily="JetBrains Mono" fontSize="11" fontWeight="700">
                 QUBO
               </text>
@@ -213,7 +213,7 @@ function AnimatedProjectVisual({
         {/* 02 · OdysMedic */}
         {project.id === 'odysmedic' && (
           <g>
-            <rect x="40" y="72" width="378" height="244" fill="#0a1730" stroke="#19b880" strokeOpacity="0.58" strokeWidth="1.5" />
+            <rect x="40" y="72" width="378" height="244" fill="#202027" stroke="#19b880" strokeOpacity="0.58" strokeWidth="1.5" />
             <text x="58" y="98" fill="#34d399" fontFamily="JetBrains Mono" fontSize="10.5">
               CLINICAL SIM · OCRI COGNITIVE ENGINE
             </text>
@@ -360,7 +360,7 @@ function AnimatedProjectVisual({
             </g>
 
             <g transform="translate(270, 84)">
-              <rect width="322" height="212" fill="#0a1730" stroke="#34d399" strokeOpacity="0.45" />
+              <rect width="322" height="212" fill="#202027" stroke="#34d399" strokeOpacity="0.45" />
               <g transform="translate(20, 34)">
                 <g className="anim-scan-h">
                   <rect x="-10" y="0" width="20" height="148" fill={`url(#beam-h-${project.id})`} />
@@ -434,7 +434,7 @@ function AnimatedProjectVisual({
               </g>
             ))}
 
-            <rect x="42" y="62" width="244" height="96" fill="#0a1730" stroke="#e2be63" strokeOpacity="0.6" />
+            <rect x="42" y="62" width="244" height="96" fill="#202027" stroke="#e2be63" strokeOpacity="0.6" />
             <circle cx="268" cy="78" r="4" fill="#e2be63" className="anim-pulse" />
             <text x="56" y="86" fill="#e2be63" fontFamily="JetBrains Mono" fontSize="10.5" fontWeight="700">
               GEMMA 4 · TOOL CALL
@@ -463,7 +463,7 @@ function AnimatedProjectVisual({
               const y = 102 + row * 56;
               return (
                 <g key={row}>
-                  <rect x="54" y={y} width="168" height="38" fill="#0d1e3d" stroke="#56b4ff" strokeOpacity="0.62" />
+                  <rect x="54" y={y} width="168" height="38" fill="#24242c" stroke="#56b4ff" strokeOpacity="0.62" />
                   <text x="68" y={y + 23} fill="#bfdbfe" fontFamily="JetBrains Mono" fontSize="10">
                     WORKER_0{row + 1} · ZERO-COPY
                   </text>
@@ -490,7 +490,7 @@ function AnimatedProjectVisual({
                   <text x="400" y={y + 17} fill="#fca5a5" fontFamily="JetBrains Mono" fontSize="10">
                     DOCKER · CUDA #{row + 1}
                   </text>
-                  <rect x="400" y={y + 24} width="166" height="6" fill="#071022" />
+                  <rect x="400" y={y + 24} width="166" height="6" fill="#191920" />
                   <rect
                     x="400"
                     y={y + 24}
@@ -516,7 +516,7 @@ function AnimatedProjectVisual({
 
       {/* Live Telemetry Indicator Badge */}
       <span
-        className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#091324] border-2 shadow-[2px_2px_0px_#02050c] font-mono-tech text-[9.5px] font-bold uppercase tracking-[0.12em] pointer-events-none"
+        className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#1b1b21] border-2 shadow-[2px_2px_0px_#09090b] font-mono-tech text-[9.5px] font-bold uppercase tracking-[0.12em] pointer-events-none"
         style={{ borderColor: simColor, color: simColor }}
       >
         <span className="w-1.5 h-1.5 anim-pulse" style={{ backgroundColor: simColor }} />
@@ -553,8 +553,8 @@ export function ProjectsSection() {
   const activeText = activeProject ? t.items[activeProject.id] : null;
 
   return (
-    <section id="projects" className="py-16 md:py-22">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-14">
+    <section id="projects" className="py-12 sm:py-16 md:py-22">
+      <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 space-y-10 sm:space-y-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
             <BlurReveal>
@@ -626,7 +626,7 @@ export function ProjectsSection() {
                     ease: EDITORIAL_EASE,
                     layout: { duration: 0.36, ease: EDITORIAL_EASE },
                   }}
-                  className={`group relative brutal-card brutal-card-interactive ${accent.card} flex flex-col justify-between overflow-hidden`}
+                  className={`group relative brutal-card brutal-card-interactive ${accent.card} !bg-[var(--project-card-bg)] flex flex-col justify-between overflow-hidden`}
                 >
                   <span
                     aria-hidden="true"
@@ -676,7 +676,7 @@ export function ProjectsSection() {
                     </div>
                   </div>
 
-                  <div className="px-5 sm:px-6 py-3.5 border-t-2 border-[var(--brutal-border-soft)] bg-[var(--bg-elevated)]/60 flex items-center justify-between gap-3">
+                  <div className="px-4 sm:px-6 py-3.5 border-t-2 border-[var(--brutal-border-soft)] bg-[var(--project-card-footer)] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       onClick={() => runViewTransition(() => setActiveProject(project))}
@@ -719,7 +719,7 @@ export function ProjectsSection() {
 
         {/* Complementary GitHub Directory — Multi-Accent 2-Column Grid + Dashed Slot */}
         <div className="pt-4">
-          <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4">
             <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-violet-bright)]">
               {t.moreGithubEyebrow}
             </p>
@@ -749,7 +749,7 @@ export function ProjectsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: false, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: idx * 0.05, ease: EDITORIAL_EASE }}
-                  className={`brutal-card brutal-card-interactive ${theme.card} p-4 flex items-center justify-between gap-4 group`}
+                  className={`brutal-card brutal-card-interactive ${theme.card} !bg-[var(--project-card-bg)] p-4 flex items-center justify-between gap-4 group`}
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <span className={`w-10 h-10 shrink-0 border-2 bg-[var(--bg-elevated)] shadow-[2px_2px_0px_var(--brutal-shadow)] flex items-center justify-center ${theme.icon}`}>
@@ -818,14 +818,14 @@ export function ProjectsSection() {
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl max-h-[90vh] overflow-y-auto brutal-card"
+              className="w-full max-w-3xl max-h-[88dvh] overflow-y-auto brutal-card"
             >
-              <div className="sticky top-0 z-10 p-5 border-b-2 border-[var(--brutal-border)] flex items-start justify-between gap-4 bg-[var(--bg-elevated)]">
+              <div className="sticky top-0 z-10 p-4 sm:p-5 border-b-2 border-[var(--brutal-border)] flex items-start justify-between gap-3 sm:gap-4 bg-[var(--bg-elevated)]">
                 <div>
                   <p className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent-bright)]">
                     {t.projectWord} {activeProject.index} · {activeText?.period ?? activeProject.period}
                   </p>
-                  <h3 className="font-brutal uppercase text-2xl text-[var(--ink-primary)]">
+                  <h3 className="font-brutal uppercase text-xl sm:text-2xl text-[var(--ink-primary)]">
                     {activeProject.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[var(--ink-secondary)] mt-0.5">
@@ -836,7 +836,7 @@ export function ProjectsSection() {
                   type="button"
                   onClick={() => runViewTransition(() => setActiveProject(null))}
                   aria-label={closeLabel}
-                  className="brutal-btn w-9 h-9 bg-[var(--bg-surface)] text-[var(--ink-primary)]"
+                  className="brutal-btn w-10 h-10 shrink-0 bg-[var(--bg-surface)] text-[var(--ink-primary)]"
                 >
                   <X className="w-4 h-4" />
                 </button>

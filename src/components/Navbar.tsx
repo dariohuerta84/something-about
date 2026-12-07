@@ -12,7 +12,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { PROFILE, PROJECTS } from '../data/portfolioData';
+import { getPrimaryCvUrl, PROFILE, PROJECTS } from '../data/portfolioData';
 import { LANG_OPTIONS, useLanguage } from '../i18n/LanguageContext';
 import { getTranslations } from '../i18n/translations';
 import { EDITORIAL_EASE, runViewTransition } from './MotionPrimitives';
@@ -131,7 +131,7 @@ export function Navbar({
         tag: 'PDF',
         action: () => {
           setPaletteOpen(false);
-          window.open('./cv/CV_Matias_Huerta_UPCH_Foto.pdf', '_blank', 'noopener,noreferrer');
+          window.open(getPrimaryCvUrl(lang), '_blank', 'noopener,noreferrer');
         },
       },
     ];
@@ -143,7 +143,7 @@ export function Navbar({
         e.subtitle.toLowerCase().includes(q) ||
         e.tag.toLowerCase().includes(q)
     );
-  }, [query, t]);
+  }, [query, t, lang]);
 
   const currentLangObj = LANG_OPTIONS.find((o) => o.code === lang) ?? LANG_OPTIONS[0];
 
@@ -175,7 +175,7 @@ export function Navbar({
                 style={{ backgroundColor: 'var(--accent-ochre)' }}
                 aria-hidden="true"
               />
-              <span className="font-brutal uppercase tracking-tight text-sm sm:text-[15px] text-[var(--ink-primary)]">
+              <span className="font-brutal uppercase tracking-tight text-[13px] sm:text-[15px] whitespace-nowrap text-[var(--ink-primary)]">
                 {PROFILE.brand}
                 <span style={{ color: 'var(--accent-bright)' }}>.</span>
               </span>
@@ -293,9 +293,9 @@ export function Navbar({
               </AnimatePresence>
             </div>
 
-            {/* Harmonized Emerald CV Pill (like JellyKit's green LOCAL button!) */}
+            {/* Harmonized Emerald CV Pill — Language-Matched PDF */}
             <a
-              href="./cv/CV_Matias_Huerta_UPCH_Foto.pdf"
+              href={getPrimaryCvUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 font-mono-tech text-[11px] font-extrabold uppercase tracking-[0.05em] bg-[var(--accent-emerald)] text-[#06140f] border-2 border-[#091324] shadow-[2px_2px_0px_var(--brutal-shadow)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform"
@@ -308,9 +308,9 @@ export function Navbar({
               type="button"
               onClick={() => runViewTransition(onToggleTheme)}
               aria-label={isDark ? t.nav.themeToLight : t.nav.themeToDark}
-              className="w-8 h-8 flex items-center justify-center border-2 border-[var(--brutal-border)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0px_var(--brutal-shadow)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[var(--accent-ochre)] transition-all cursor-pointer"
+              className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center border-2 border-[var(--brutal-border)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0px_var(--brutal-shadow)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-[var(--accent-ochre)] transition-all cursor-pointer"
             >
-              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              {isDark ? <Sun className="w-4 h-4 sm:w-3.5 sm:h-3.5" /> : <Moon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
             </button>
 
             <button
@@ -318,7 +318,7 @@ export function Navbar({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="md:hidden w-8 h-8 flex items-center justify-center border-2 border-[var(--brutal-border)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0px_var(--brutal-shadow)] cursor-pointer"
+              className="md:hidden w-9 h-9 flex items-center justify-center border-2 border-[var(--brutal-border)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[2px_2px_0px_var(--brutal-shadow)] cursor-pointer"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -359,7 +359,7 @@ export function Navbar({
                               }
                             : { borderLeftWidth: '4px', borderLeftColor: item.dotColor }
                         }
-                        className={`block py-2 px-3 font-mono-tech text-xs font-bold uppercase border-2 ${
+                        className={`block py-2.5 px-3 font-mono-tech text-xs font-bold uppercase border-2 ${
                           active
                             ? 'shadow-[2px_2px_0px_var(--brutal-shadow)]'
                             : 'border-[var(--brutal-border)] text-[var(--ink-primary)] bg-[var(--bg-canvas)]'
@@ -371,6 +371,31 @@ export function Navbar({
                   );
                 })}
               </ul>
+
+              {/* Mobile Quick Actions: Full-width Language-Matched CV Download + Quick Search */}
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--hairline)]">
+                <a
+                  href={getPrimaryCvUrl(lang)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="brutal-btn brutal-btn-emerald py-2.5 px-3 font-mono-tech text-xs uppercase"
+                >
+                  <Download className="w-3.5 h-3.5" strokeWidth={2.5} />
+                  CV PDF
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setPaletteOpen(true);
+                  }}
+                  className="brutal-btn py-2.5 px-3 font-mono-tech text-xs uppercase bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  {t.nav.searchLabel}
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

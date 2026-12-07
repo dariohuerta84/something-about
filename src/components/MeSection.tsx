@@ -130,13 +130,13 @@ export function MeSection() {
   const ActiveStageIcon = CAREER_ICON_MAP[currentStageMeta.icon];
 
   return (
-    <section id="me" className="py-16 md:py-22">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-20">
+    <section id="me" className="py-12 sm:py-16 md:py-22">
+      <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 space-y-14 sm:space-y-20">
         {/* ============================================================
             1. PROFESSIONAL PROFILE (Framed Portrait + Multi-Accent Cards)
             ============================================================ */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <BlurReveal className="lg:col-span-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <BlurReveal className="lg:col-span-4 w-full max-w-[290px] sm:max-w-[340px] lg:max-w-none mx-auto">
             <div className="css-scroll-parallax">
               <div className="brutal-card overflow-hidden">
                 <img

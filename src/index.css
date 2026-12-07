@@ -3,21 +3,25 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   SOMETHING ABOUT — Tactile Neo-Brutalist Royal Navy + Cobalt + Brass Gold
-   Fuses JellyKit hard-edge developer craft with Matias's Royal Navy palette
+   SOMETHING ABOUT — Executive Obsidian Black / Crisp Paper White Neo-Brutalist UI
+   Neutral monochrome architectural stage with harmonized vibrant focal accents
    ========================================================================== */
 
 :root {
-  --bg-canvas: #eef3fb;
+  --bg-canvas: #f8f8fa;
   --bg-surface: #ffffff;
-  --bg-elevated: #e2ecfc;
-  --bg-muted: #d5e2f8;
-  --ink-primary: #091324;
-  --ink-secondary: #2d4266;
-  --ink-tertiary: #52688c;
+  --bg-elevated: #f1f1f4;
+  --bg-muted: #e4e4e7;
+  --project-card-bg: #ededf1;
+  --project-card-footer: #e2e2e8;
+  --project-stage-bg: #27272e;
+  --project-stage-panel: #1f1f26;
+  --ink-primary: #09090b;
+  --ink-secondary: #3f3f46;
+  --ink-tertiary: #71717a;
   --accent-primary: #1d4ed8;
   --accent-bright: #2563eb;
-  --accent-deep: #0f2554;
+  --accent-deep: #18181b;
   --accent-ochre: #e2be63;
   --accent-ochre-ink: #9c7112;
   --accent-emerald: #109e6d;
@@ -32,42 +36,46 @@
   --accent-violet: #7c3aed;
   --accent-violet-bright: #8b5cf6;
   --accent-violet-soft: rgba(124, 58, 237, 0.11);
-  --accent-soft: rgba(29, 78, 216, 0.1);
-  --hairline: rgba(9, 19, 36, 0.18);
-  --hairline-strong: rgba(9, 19, 36, 0.36);
+  --accent-soft: rgba(9, 9, 11, 0.06);
+  --hairline: rgba(9, 9, 11, 0.14);
+  --hairline-strong: rgba(9, 9, 11, 0.28);
 
-  /* Neo-Brutalist Tactile Tokens (Light Mode) */
-  --brutal-border: #0b1730;
-  --brutal-border-soft: rgba(11, 23, 48, 0.55);
-  --brutal-shadow: #0b1730;
-  --brutal-shadow-accent: #1d4ed8;
-  --brutal-shadow-gold: #0b1730;
+  /* Neo-Brutalist Tactile Tokens (Crisp Paper Light Mode) */
+  --brutal-border: #09090b;
+  --brutal-border-soft: rgba(9, 9, 11, 0.42);
+  --brutal-shadow: #09090b;
+  --brutal-shadow-accent: #18181b;
+  --brutal-shadow-gold: #09090b;
   --brutal-kbd-bg: #ffffff;
-  --brutal-kbd-ink: #091324;
+  --brutal-kbd-ink: #09090b;
 
-  --nav-bg: rgba(255, 255, 255, 0.95);
-  --nav-border: #0b1730;
-  --slash-stripe: rgba(29, 78, 216, 0.032);
-  --rail-line: rgba(29, 78, 216, 0.22);
-  --line-vivid: rgba(37, 99, 235, 0.45);
-  --line-gold: rgba(185, 139, 36, 0.5);
-  --shard-fill: rgba(37, 99, 235, 0.075);
-  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, transparent 70%);
-  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
-  --bloom-ochre: radial-gradient(circle, rgba(226, 190, 99, 0.18) 0%, transparent 70%);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-border: #09090b;
+  --slash-stripe: rgba(9, 9, 11, 0.026);
+  --rail-line: rgba(9, 9, 11, 0.14);
+  --line-vivid: rgba(24, 24, 27, 0.26);
+  --line-gold: rgba(82, 82, 91, 0.22);
+  --shard-fill: rgba(9, 9, 11, 0.035);
+  --bloom-emerald: radial-gradient(circle, rgba(9, 9, 11, 0.045) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(63, 63, 70, 0.035) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(113, 113, 122, 0.03) 0%, transparent 70%);
 }
 
 .dark {
-  --bg-canvas: #070d19;
-  --bg-surface: #0c162b;
-  --bg-elevated: #122140;
-  --bg-muted: #182c56;
-  --ink-primary: #f4f7fc;
-  --ink-secondary: #aec2df;
-  --ink-tertiary: #728cb5;
+  --bg-canvas: #060608;
+  --bg-surface: #101013;
+  --bg-elevated: #17171b;
+  --bg-muted: #222228;
+  --project-card-bg: #1e1e23;
+  --project-card-footer: #26262d;
+  --project-stage-bg: #2b2b33;
+  --project-stage-panel: #202027;
+  --ink-primary: #fafafa;
+  --ink-secondary: #b4b4be;
+  --ink-tertiary: #7c7c88;
   --accent-primary: #2f7df6;
   --accent-bright: #56b4ff;
-  --accent-deep: #13316b;
+  --accent-deep: #27272a;
   --accent-ochre: #e2be63;
   --accent-ochre-ink: #e2be63;
   --accent-emerald: #19b880;
@@ -82,29 +90,29 @@
   --accent-violet: #8b5cf6;
   --accent-violet-bright: #a78bfa;
   --accent-violet-soft: rgba(139, 92, 246, 0.15);
-  --accent-soft: rgba(47, 125, 246, 0.15);
-  --hairline: rgba(147, 197, 253, 0.18);
-  --hairline-strong: rgba(147, 197, 253, 0.4);
+  --accent-soft: rgba(255, 255, 255, 0.07);
+  --hairline: rgba(255, 255, 255, 0.13);
+  --hairline-strong: rgba(255, 255, 255, 0.28);
 
-  /* Neo-Brutalist Tactile Tokens (Dark Mode — JellyKit high-contrast crispness) */
-  --brutal-border: rgba(191, 219, 254, 0.42);
-  --brutal-border-soft: rgba(147, 197, 253, 0.24);
-  --brutal-shadow: #02050c;
-  --brutal-shadow-accent: #2f7df6;
-  --brutal-shadow-gold: #153675;
-  --brutal-kbd-bg: #081123;
-  --brutal-kbd-ink: #e2ecf9;
+  /* Neo-Brutalist Tactile Tokens (Executive Obsidian Dark Mode) */
+  --brutal-border: rgba(244, 244, 245, 0.3);
+  --brutal-border-soft: rgba(244, 244, 245, 0.17);
+  --brutal-shadow: #000000;
+  --brutal-shadow-accent: #52525b;
+  --brutal-shadow-gold: #3f3f46;
+  --brutal-kbd-bg: #0a0a0d;
+  --brutal-kbd-ink: #f4f4f5;
 
-  --nav-bg: rgba(7, 13, 25, 0.94);
-  --nav-border: rgba(147, 197, 253, 0.34);
-  --slash-stripe: rgba(86, 180, 255, 0.028);
-  --rail-line: rgba(86, 180, 255, 0.22);
-  --line-vivid: rgba(86, 180, 255, 0.45);
-  --line-gold: rgba(226, 190, 99, 0.48);
-  --shard-fill: rgba(47, 125, 246, 0.1);
-  --bloom-emerald: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
-  --bloom-jade: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
-  --bloom-ochre: radial-gradient(circle, rgba(226, 190, 99, 0.12) 0%, transparent 70%);
+  --nav-bg: rgba(6, 6, 8, 0.92);
+  --nav-border: rgba(244, 244, 245, 0.22);
+  --slash-stripe: rgba(255, 255, 255, 0.022);
+  --rail-line: rgba(255, 255, 255, 0.14);
+  --line-vivid: rgba(228, 228, 231, 0.28);
+  --line-gold: rgba(161, 161, 170, 0.22);
+  --shard-fill: rgba(255, 255, 255, 0.032);
+  --bloom-emerald: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+  --bloom-jade: radial-gradient(circle, rgba(212, 212, 216, 0.036) 0%, transparent 70%);
+  --bloom-ochre: radial-gradient(circle, rgba(161, 161, 170, 0.028) 0%, transparent 70%);
 }
 
 @layer base {
@@ -112,6 +120,7 @@
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    overflow-x: clip;
     font-family: "Inter", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -123,12 +132,23 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   ::selection {
     background-color: var(--accent-ochre);
-    color: #091324;
+    color: #09090b;
   }
 }
 
@@ -176,54 +196,44 @@
   box-shadow: 2px 2px 0px var(--brutal-shadow);
 }
 
-/* Harmonized Emerald Green & Crimson Red Tactile Card Accents */
-.brutal-card-emerald {
-  border-color: var(--accent-emerald);
-  box-shadow: 4px 4px 0px var(--accent-emerald);
+/* Executive Chromatic Restraint: neutral architectural borders/shadows at rest,
+   awakening cleanly into each card's semantic color on hover or focus-within */
+.brutal-card-emerald,
+.brutal-card-crimson,
+.brutal-card-gold,
+.brutal-card-sky,
+.brutal-card-violet {
+  border-color: var(--brutal-border);
+  box-shadow: 4px 4px 0px var(--brutal-shadow);
 }
 
-.brutal-card-emerald.brutal-card-interactive:hover {
-  border-color: var(--accent-emerald-bright);
+.brutal-card-emerald.brutal-card-interactive:hover,
+.brutal-card-emerald:focus-within {
+  border-color: var(--accent-emerald);
   box-shadow: 6px 6px 0px var(--accent-emerald);
 }
 
-.brutal-card-crimson {
+.brutal-card-crimson.brutal-card-interactive:hover,
+.brutal-card-crimson:focus-within {
   border-color: var(--accent-crimson);
-  box-shadow: 4px 4px 0px var(--accent-crimson);
-}
-
-.brutal-card-crimson.brutal-card-interactive:hover {
-  border-color: var(--accent-crimson-bright);
   box-shadow: 6px 6px 0px var(--accent-crimson);
 }
 
-.brutal-card-gold {
+.brutal-card-gold.brutal-card-interactive:hover,
+.brutal-card-gold:focus-within {
   border-color: #e2be63;
-  box-shadow: 4px 4px 0px #c99d36;
+  box-shadow: 6px 6px 0px #c99d36;
 }
 
-.brutal-card-gold.brutal-card-interactive:hover {
-  border-color: #f0d37e;
-  box-shadow: 6px 6px 0px #e2be63;
-}
-
-.brutal-card-sky {
+.brutal-card-sky.brutal-card-interactive:hover,
+.brutal-card-sky:focus-within {
   border-color: var(--accent-sky);
-  box-shadow: 4px 4px 0px var(--accent-sky);
-}
-
-.brutal-card-sky.brutal-card-interactive:hover {
-  border-color: var(--accent-sky-bright);
   box-shadow: 6px 6px 0px var(--accent-sky);
 }
 
-.brutal-card-violet {
+.brutal-card-violet.brutal-card-interactive:hover,
+.brutal-card-violet:focus-within {
   border-color: var(--accent-violet);
-  box-shadow: 4px 4px 0px var(--accent-violet);
-}
-
-.brutal-card-violet.brutal-card-interactive:hover {
-  border-color: var(--accent-violet-bright);
   box-shadow: 6px 6px 0px var(--accent-violet);
 }
 
@@ -402,15 +412,15 @@
 }
 
 .brutal-btn-dark {
-  background-color: #091324;
-  color: #f8fafc;
-  border-color: #091324;
-  box-shadow: 3px 3px 0px rgba(9, 19, 36, 0.35);
+  background-color: #09090b;
+  color: #fafafa;
+  border-color: #09090b;
+  box-shadow: 3px 3px 0px rgba(9, 9, 11, 0.35);
 }
 
 .brutal-btn-dark:hover {
-  background-color: #13284f;
-  box-shadow: 5px 5px 0px rgba(9, 19, 36, 0.55);
+  background-color: #27272a;
+  box-shadow: 5px 5px 0px rgba(9, 9, 11, 0.55);
 }
 
 /* Developer Keycap Chips (like IMAGE | PDF | JSON | Ctrl K) */
@@ -525,7 +535,7 @@
   width: 100%;
   height: 3px;
   z-index: 60;
-  background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright), var(--accent-ochre));
+  background: linear-gradient(90deg, var(--ink-tertiary), var(--ink-primary), var(--accent-ochre));
   transform-origin: 0% 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -774,8 +784,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(86, 180, 255, 0.14) 48%,
-    rgba(226, 190, 99, 0.12) 56%,
+    rgba(255, 255, 255, 0.14) 50%,
     transparent 100%
   );
   transform: translateX(-140%) skewX(-22deg);
@@ -786,25 +795,40 @@
   animation: card-sheen 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Static woven midnight navy fabric strap for fotocheck lanyard */
+/* Static woven obsidian carbon fabric strap for fotocheck lanyard */
 .lanyard-fabric {
-  background-color: #0b1938;
+  background-color: #111114;
   background-image:
     repeating-linear-gradient(
       45deg,
-      rgba(147, 197, 253, 0.065) 0px,
-      rgba(147, 197, 253, 0.065) 2px,
+      rgba(255, 255, 255, 0.065) 0px,
+      rgba(255, 255, 255, 0.065) 2px,
       transparent 2px,
       transparent 5px
     ),
     repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 2px,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 2px,
       transparent 2px,
       transparent 5px
     ),
-    linear-gradient(90deg, #061024 0%, #122854 22%, #19366e 50%, #10244d 78%, #061024 100%);
+    linear-gradient(90deg, #070709 0%, #1c1c21 25%, #27272e 50%, #18181d 75%, #070709 100%);
+}
+
+/* Mobile ergonomics: keep Neo-Brutalist neutral shadows crisp without right-edge clipping */
+@media (max-width: 639px) {
+  .brutal-card,
+  .brutal-card-emerald,
+  .brutal-card-crimson,
+  .brutal-card-gold,
+  .brutal-card-sky,
+  .brutal-card-violet {
+    box-shadow: 3px 3px 0px var(--brutal-shadow);
+  }
+  .brutal-gold-panel {
+    box-shadow: 4px 4px 0px var(--brutal-shadow-gold);
+  }
 }
 
 @keyframes cursor-blink {

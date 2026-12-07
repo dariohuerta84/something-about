@@ -19,6 +19,7 @@ import {
   CERTIFICATES,
   CV_TRACKS,
   EXPERIENCES,
+  getCvTrackFile,
   LINKEDIN_EVENTS,
   PROFILE,
   TECH_STACK,
@@ -93,6 +94,7 @@ export function ExperienceSection() {
   }, [previewCert, previewEvent, previewExpIdx]);
 
   const selectedCv = CV_TRACKS.find((c) => c.id === selectedCvId) ?? CV_TRACKS[0];
+  const selectedCvUrl = getCvTrackFile(selectedCv, lang);
   const selectedCvText =
     t.cvTracks.find((c) => c.id === selectedCv.id) ?? t.cvTracks[0];
 
@@ -111,8 +113,8 @@ export function ExperienceSection() {
   const previewEventText = previewEvent ? t.events[previewEvent.id] : null;
 
   return (
-    <section id="experience" className="py-16 md:py-22">
-      <div className="max-w-6xl mx-auto px-5 md:px-8 space-y-20">
+    <section id="experience" className="py-12 sm:py-16 md:py-22">
+      <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 space-y-14 sm:space-y-20">
         {/* ============================================================
             1. RESEARCH & LEADERSHIP EXPERIENCE (Cobalt · Emerald · Crimson)
             ============================================================ */}
@@ -191,7 +193,7 @@ export function ExperienceSection() {
                       >
                         <div
                           className="relative aspect-[16/10] w-full overflow-hidden"
-                          style={{ backgroundColor: expMeta.photoBg ?? '#071022' }}
+                          style={{ backgroundColor: expMeta.photoBg ?? '#0a0a0d' }}
                         >
                           <img
                             src={expMeta.photo}
@@ -278,7 +280,7 @@ export function ExperienceSection() {
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={selectedCv.file}
+                href={selectedCvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="brutal-btn brutal-btn-dark px-5 py-2.5 text-xs sm:text-sm uppercase"
@@ -287,9 +289,9 @@ export function ExperienceSection() {
                 {t.openPdf}
               </a>
               <a
-                href={selectedCv.file}
+                href={selectedCvUrl}
                 download
-                className="brutal-btn px-5 py-2.5 text-xs sm:text-sm uppercase bg-white text-[#091324] border-[#091324]"
+                className="brutal-btn px-5 py-2.5 text-xs sm:text-sm uppercase bg-white text-[#09090b] border-[#09090b]"
               >
                 <Download className="w-4 h-4" />
                 {t.downloadPdf}
@@ -309,9 +311,7 @@ export function ExperienceSection() {
                   </span>
                   LinkedIn
                 </span>
-                <span className="px-2 py-0.5 border-2 border-[var(--accent-sky)] bg-[var(--accent-sky-soft)] font-mono-tech text-[10.5px] font-bold text-[var(--accent-sky)]">
-                  {t.linkedinFollowers}
-                </span>
+                <span className="brutal-kbd">UPCH · L.I.A.</span>
               </div>
               <h3 className="font-brutal uppercase text-xl text-[var(--ink-primary)] mt-4">
                 {PROFILE.fullName}
@@ -394,9 +394,9 @@ export function ExperienceSection() {
               return (
                 <div
                   key={cert.id}
-                  className={`brutal-card brutal-card-interactive ${cardAccent} p-4 flex items-center justify-between gap-3.5 group`}
+                  className={`brutal-card brutal-card-interactive ${cardAccent} p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-3.5 group`}
                 >
-                  <div className="flex items-start gap-3.5 min-w-0">
+                  <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
                     <span className={`w-10 h-10 shrink-0 border-2 bg-[var(--bg-elevated)] shadow-[2px_2px_0px_var(--brutal-shadow)] flex items-center justify-center ${iconAccent}`}>
                       <BadgeCheck className="w-5 h-5" strokeWidth={2.1} />
                     </span>
@@ -410,13 +410,13 @@ export function ExperienceSection() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0">
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-1.5 shrink-0 pl-[3.25rem] sm:pl-0">
                     {cert.credlyUrl && (
                       <a
                         href={cert.credlyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="brutal-btn brutal-btn-gold px-2.5 py-1 font-mono-tech text-[10.5px] uppercase"
+                        className="brutal-btn brutal-btn-gold px-3 sm:px-2.5 py-1.5 sm:py-1 font-mono-tech text-[10.5px] uppercase"
                       >
                         <Award className="w-3 h-3" />
                         Credly
@@ -426,7 +426,7 @@ export function ExperienceSection() {
                       <button
                         type="button"
                         onClick={() => runViewTransition(() => setPreviewCert(cert))}
-                        className="brutal-btn px-2.5 py-1 font-mono-tech text-[10.5px] uppercase bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+                        className="brutal-btn px-3 sm:px-2.5 py-1.5 sm:py-1 font-mono-tech text-[10.5px] uppercase bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                       >
                         <FileText className="w-3 h-3" />
                         {cert.fileType === 'pdf' ? 'PDF' : t.viewCert}
@@ -437,7 +437,7 @@ export function ExperienceSection() {
                         href={cert.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="brutal-btn px-2.5 py-1 font-mono-tech text-[10.5px] uppercase bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+                        className="brutal-btn px-3 sm:px-2.5 py-1.5 sm:py-1 font-mono-tech text-[10.5px] uppercase bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
                       >
                         LinkedIn
                         <ExternalLink className="w-3 h-3" />
@@ -520,7 +520,7 @@ export function ExperienceSection() {
                       type="button"
                       onClick={() => runViewTransition(() => setPreviewEvent(ev))}
                       aria-label={`${t.zoomAria} ${evText?.title ?? ev.title}`}
-                      className="relative aspect-[16/11] w-full overflow-hidden bg-[#081224] block cursor-pointer border-b-2 border-[var(--brutal-border)]"
+                      className="relative aspect-[16/11] w-full overflow-hidden bg-[#0a0a0d] block cursor-pointer border-b-2 border-[var(--brutal-border)]"
                     >
                       <img
                         src={ev.photo}
@@ -631,18 +631,18 @@ export function ExperienceSection() {
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl max-h-[90vh] brutal-card flex flex-col overflow-hidden"
+              className="w-full max-w-4xl max-h-[88dvh] brutal-card flex flex-col overflow-hidden"
             >
               <div className="p-4 border-b-2 border-[var(--brutal-border)] flex items-center justify-between gap-4 bg-[var(--bg-elevated)]">
                 <div>
                   <p className="font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-bright)]">
                     {previewCert.issuer} · {previewCert.date}
                   </p>
-                  <h4 className="font-brutal uppercase text-lg text-[var(--ink-primary)]">
+                  <h4 className="font-brutal uppercase text-base sm:text-lg text-[var(--ink-primary)]">
                     {previewCert.title}
                   </h4>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   {previewCert.credlyUrl && (
                     <a
                       href={previewCert.credlyUrl}
@@ -658,13 +658,13 @@ export function ExperienceSection() {
                     type="button"
                     onClick={() => runViewTransition(() => setPreviewCert(null))}
                     aria-label={t.closeLabel}
-                    className="brutal-btn w-9 h-9 bg-[var(--bg-surface)] text-[var(--ink-primary)]"
+                    className="brutal-btn w-10 h-10 bg-[var(--bg-surface)] text-[var(--ink-primary)]"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-              <div className="flex-1 overflow-auto bg-[#070f1f] flex items-center justify-center p-4 min-h-[58vh]">
+              <div className="flex-1 overflow-auto bg-[#0a0a0d] flex items-center justify-center p-3 sm:p-4 min-h-[54vh]">
                 {previewCert.fileType === 'pdf' && previewCert.fileUrl ? (
                   <iframe src={previewCert.fileUrl} title={previewCert.title} className="w-full h-[66vh] border-0 bg-white" />
                 ) : previewCert.fileUrl ? (
@@ -762,7 +762,7 @@ export function ExperienceSection() {
             >
               <div
                 className="flex items-center justify-center max-h-[68vh] overflow-hidden"
-                style={{ backgroundColor: previewExpMeta.photoBg ?? '#050b16' }}
+                style={{ backgroundColor: previewExpMeta.photoBg ?? '#0a0a0d' }}
               >
                 <img
                   src={previewExpMeta.photo}

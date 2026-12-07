@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -14,7 +14,7 @@ import {
   Linkedin,
   Mail,
 } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { getPrimaryCvUrl, PROFILE } from '../data/portfolioData';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getTranslations } from '../i18n/translations';
 import { EDITORIAL_EASE } from './MotionPrimitives';
@@ -117,8 +117,17 @@ export function HeroSection() {
 
   const [hoveredCmd, setHoveredCmd] = useState<CmdKey>('me');
   const [spinCount, setSpinCount] = useState(0);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: coarse)');
+    const sync = () => setIsTouchDevice(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const activeVisual = HERO_VISUALS.find((m) => m.id === hoveredCmd) ?? HERO_VISUALS[0];
   const activeCopy = t.hero.menu[activeVisual.id];
@@ -197,29 +206,29 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative pt-24 md:pt-28 pb-16 md:pb-24 overflow-x-clip"
+      className="relative pt-20 sm:pt-24 md:pt-28 pb-12 sm:pb-16 md:pb-24 overflow-x-clip"
     >
-      {/* Interactive Cursor-Repulsion Particle Field across the Hero Canvas */}
+      {/* Interactive Monochrome Cursor-Repulsion Particle Field across the Hero Canvas */}
       <HeroParticlesCanvas sectionRef={sectionRef} />
 
-      <div className="max-w-6xl mx-auto px-5 md:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* LEFT COLUMN: Neo-Brutalist Ultra-Bold Headline + Interactive Command Menu */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             {/* Ultra-Heavy Neo-Brutalist Display Headline with Reactive Sticker */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{
                 opacity: 1,
                 y: 0,
-                x: activeVisual.headlineShift.x,
-                skewX: activeVisual.headlineShift.skewX,
-                scale: activeVisual.headlineShift.scale,
+                x: isTouchDevice ? 0 : activeVisual.headlineShift.x,
+                skewX: isTouchDevice ? 0 : activeVisual.headlineShift.skewX,
+                scale: isTouchDevice ? 1 : activeVisual.headlineShift.scale,
               }}
               transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
               style={{ transformOrigin: '0% 50%' }}
             >
-              <h1 className="font-brutal uppercase leading-[0.96] text-4xl sm:text-5xl lg:text-[3.75rem] text-[var(--ink-primary)]">
+              <h1 className="font-brutal uppercase leading-[0.96] text-[2.2rem] sm:text-5xl lg:text-[3.75rem] text-[var(--ink-primary)]">
                 <span className="block">Matias Darío</span>
                 <span className="block mt-2">
                   <motion.span
@@ -234,6 +243,9 @@ export function HeroSection() {
                   </motion.span>
                 </span>
               </h1>
+              <p className="mt-3.5 font-mono-tech text-[11.5px] sm:text-[13px] font-semibold tracking-[0.03em] text-[var(--ink-secondary)]">
+                {t.hero.positioningLine}
+              </p>
             </motion.div>
 
             {/* DYNAMIC MAIN SLOGAN */}
@@ -329,14 +341,14 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.38 }}
-              className="pt-4 border-t-2 border-[var(--hairline)] flex flex-wrap items-center justify-between gap-4 max-w-xl"
+              className="pt-4 border-t-2 border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3 sm:gap-4 max-w-xl"
             >
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
-                  href="./cv/CV_Matias_Huerta_UPCH_Foto.pdf"
+                  href={getPrimaryCvUrl(lang)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="brutal-btn brutal-btn-gold px-5 py-2.5 text-xs sm:text-sm uppercase tracking-[0.04em]"
+                  className="brutal-btn brutal-btn-gold px-4 sm:px-5 py-2.5 text-xs sm:text-sm uppercase tracking-[0.04em]"
                 >
                   <Download className="w-4 h-4" strokeWidth={2.3} />
                   {t.hero.cvBtn}
@@ -385,18 +397,18 @@ export function HeroSection() {
           </div>
 
           {/* RIGHT COLUMN: STATIC LANYARD STRAP + SUPER-MOVABLE INTERACTIVE FOTOCHECK CARD */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end mt-24 lg:mt-10">
-            <div className="relative w-full max-w-[368px]">
+          <div className="lg:col-span-5 flex justify-center lg:justify-end mt-24 sm:mt-28 lg:mt-10 pt-2 lg:pt-0">
+            <div className="relative w-full max-w-[264px] sm:max-w-[325px] lg:max-w-[368px]">
               {/* 1. STATIC LANYARD RIBBON + SILVER SNAP RIVET + UPPER D-RING */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[164px] flex flex-col items-center z-20"
+                className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[98px] sm:-top-[132px] lg:-top-[164px] flex flex-col items-center z-20"
               >
-                <div className="relative w-[34px] h-[128px] lanyard-fabric border-x-2 border-sky-300/25 shadow-[0_8px_18px_rgba(0,0,0,0.45)] flex items-center justify-center overflow-hidden">
-                  <span className="absolute inset-y-0 left-[4px] w-px bg-sky-200/20" />
-                  <span className="absolute inset-y-0 right-[4px] w-px bg-sky-200/20" />
+                <div className="relative w-[30px] sm:w-[34px] h-[64px] sm:h-[98px] lg:h-[128px] lanyard-fabric border-x-2 border-zinc-400/25 shadow-[0_8px_18px_rgba(0,0,0,0.45)] flex items-center justify-center overflow-hidden">
+                  <span className="absolute inset-y-0 left-[4px] w-px bg-white/15" />
+                  <span className="absolute inset-y-0 right-[4px] w-px bg-white/15" />
                   <span
-                    className="font-mono-tech text-[7.5px] font-bold tracking-[0.26em] text-sky-100/50 uppercase whitespace-nowrap"
+                    className="font-mono-tech text-[7.5px] font-bold tracking-[0.26em] text-zinc-200/55 uppercase whitespace-nowrap"
                     style={{ writingMode: 'vertical-rl' }}
                   >
                     UPCH · L.I.A. · DARIO
@@ -412,21 +424,21 @@ export function HeroSection() {
                 >
                   <defs>
                     <linearGradient id="static-steel" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#f8fafc" />
-                      <stop offset="45%" stopColor="#94a3b8" />
-                      <stop offset="75%" stopColor="#cbd5e1" />
-                      <stop offset="100%" stopColor="#475569" />
+                      <stop offset="0%" stopColor="#fafafa" />
+                      <stop offset="45%" stopColor="#a1a1aa" />
+                      <stop offset="75%" stopColor="#d4d4d8" />
+                      <stop offset="100%" stopColor="#52525b" />
                     </linearGradient>
                     <radialGradient id="static-rivet" cx="38%" cy="32%" r="65%">
                       <stop offset="0%" stopColor="#ffffff" />
-                      <stop offset="45%" stopColor="#cbd5e1" />
-                      <stop offset="85%" stopColor="#64748b" />
-                      <stop offset="100%" stopColor="#334155" />
+                      <stop offset="45%" stopColor="#d4d4d8" />
+                      <stop offset="85%" stopColor="#71717a" />
+                      <stop offset="100%" stopColor="#27272a" />
                     </radialGradient>
                   </defs>
-                  <rect x="12" y="0" width="34" height="22" rx="2" fill="#0d1e42" stroke="#38bdf8" strokeOpacity="0.32" strokeWidth="1.2" />
-                  <line x1="15" y1="18" x2="43" y2="18" stroke="#93c5fd" strokeOpacity="0.3" strokeDasharray="2 2" strokeWidth="1" />
-                  <circle cx="29" cy="10" r="6.2" fill="url(#static-rivet)" stroke="#0f172a" strokeWidth="1.2" />
+                  <rect x="12" y="0" width="34" height="22" rx="2" fill="#141418" stroke="#a1a1aa" strokeOpacity="0.4" strokeWidth="1.2" />
+                  <line x1="15" y1="18" x2="43" y2="18" stroke="#d4d4d8" strokeOpacity="0.28" strokeDasharray="2 2" strokeWidth="1" />
+                  <circle cx="29" cy="10" r="6.2" fill="url(#static-rivet)" stroke="#09090b" strokeWidth="1.2" />
                   <circle cx="27.2" cy="8.2" r="1.8" fill="#ffffff" fillOpacity="0.7" />
                   <path
                     d="M 19 22 C 17 31, 22 37, 29 37 C 36 37, 41 31, 39 22"
@@ -434,7 +446,7 @@ export function HeroSection() {
                     strokeWidth="3.8"
                     strokeLinecap="round"
                   />
-                  <circle cx="29" cy="39" r="3.4" fill="url(#static-steel)" stroke="#0f172a" strokeWidth="1" />
+                  <circle cx="29" cy="39" r="3.4" fill="url(#static-steel)" stroke="#09090b" strokeWidth="1" />
                 </svg>
               </div>
 
@@ -452,15 +464,15 @@ export function HeroSection() {
                   y1={12}
                   x2={tetherX2}
                   y2={tetherY2}
-                  stroke="#cbd5e1"
+                  stroke="#d4d4d8"
                   strokeWidth="3"
                   strokeDasharray="4 3"
                   strokeLinecap="round"
                 />
-                <motion.circle cx={tetherX2} cy={tetherY2} r="4.5" fill="#e2be63" stroke="#091324" strokeWidth="1.5" />
+                <motion.circle cx={tetherX2} cy={tetherY2} r="4.5" fill="#e2be63" stroke="#09090b" strokeWidth="1.5" />
               </motion.svg>
 
-              {/* 2. SUPER-MOVABLE HANGING CARD */}
+              {/* 2. SUPER-MOVABLE HANGING CARD (Desktop: free 2D drag + tilt; Mobile: smooth scroll + tap swing/cycle!) */}
               <motion.div
                 style={{ y: cardScrollY }}
                 className="relative z-20"
@@ -492,12 +504,18 @@ export function HeroSection() {
                   style={{ transformOrigin: '50% -4px', transformPerspective: 1050 }}
                 >
                   <motion.div
-                    drag
+                    drag={!isTouchDevice}
                     dragSnapToOrigin
                     dragElastic={0.5}
                     dragConstraints={{ top: -24, bottom: 98, left: -138, right: 138 }}
                     dragTransition={{ bounceStiffness: 150, bounceDamping: 7.2 }}
                     whileDrag={{ scale: 1.03, cursor: 'grabbing' }}
+                    onClick={() => {
+                      if (!isTouchDevice) return;
+                      const curIdx = HERO_VISUALS.findIndex((m) => m.id === hoveredCmd);
+                      const next = HERO_VISUALS[(curIdx + 1) % HERO_VISUALS.length];
+                      handleSelectCmd(next);
+                    }}
                     onDoubleClick={() => setSpinCount((c) => c + 1)}
                     style={{
                       x: dragX,
@@ -508,9 +526,13 @@ export function HeroSection() {
                       transformOrigin: '50% 0%',
                       transformPerspective: 1050,
                     }}
-                    onPointerMove={handleBadgePointerMove}
-                    onPointerLeave={handleBadgePointerLeave}
-                    className="relative cursor-grab active:cursor-grabbing select-none"
+                    onPointerMove={isTouchDevice ? undefined : handleBadgePointerMove}
+                    onPointerLeave={isTouchDevice ? undefined : handleBadgePointerLeave}
+                    className={`relative select-none ${
+                      isTouchDevice
+                        ? 'cursor-pointer touch-pan-y'
+                        : 'cursor-grab active:cursor-grabbing'
+                    }`}
                     title={t.hero.badgeTooltip}
                   >
                     <svg
@@ -521,10 +543,10 @@ export function HeroSection() {
                       fill="none"
                       className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[14px] z-30 drop-shadow-[0_3px_5px_rgba(0,0,0,0.45)]"
                     >
-                      <rect x="10" y="0" width="8" height="7" rx="2" fill="#cbd5e1" stroke="#091324" strokeWidth="1.2" />
+                      <rect x="10" y="0" width="8" height="7" rx="2" fill="#d4d4d8" stroke="#09090b" strokeWidth="1.2" />
                       <path
                         d="M 14 7 L 14 14 C 14 17.8, 9.5 19, 9.5 22 L 18.5 22 C 18.5 19, 14 17.8, 14 14"
-                        stroke="#e2e8f0"
+                        stroke="#e4e4e7"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -538,7 +560,7 @@ export function HeroSection() {
                       style={{ transformPerspective: 1050 }}
                       className="relative group"
                     >
-                      <div className="relative bg-[#091324] p-1.5 pt-5 border-[2.5px] border-[#e2be63] shadow-[8px_8px_0px_var(--brutal-shadow-gold)]">
+                      <div className="relative bg-[#09090b] p-1.5 pt-5 border-[2.5px] border-[#e2be63] shadow-[6px_6px_0px_var(--brutal-shadow-gold)] sm:shadow-[8px_8px_0px_var(--brutal-shadow-gold)]">
                         <div
                           aria-hidden="true"
                           className="absolute top-[7px] left-1/2 -translate-x-1/2 w-12 h-[7px] rounded-full bg-[var(--bg-canvas)] border-[1.5px] border-[#e2be63] shadow-inner z-20"

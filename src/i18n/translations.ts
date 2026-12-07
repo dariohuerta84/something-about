@@ -17,6 +17,7 @@ export interface UiStrings {
   };
   hero: {
     universityLine: string;
+    positioningLine: string;
     awardChip: string;
     liveChip: string;
     cvBtn: string;
@@ -85,7 +86,6 @@ export interface UiStrings {
     openPdf: string;
     downloadPdf: string;
     cvTracks: { id: string; label: string; roleFocus: string }[];
-    linkedinFollowers: string;
     linkedinHeadline: string;
     viewLinkedin: string;
     certsEyebrow: string;
@@ -156,6 +156,10 @@ export interface UiStrings {
     msgLabel: string;
     msgPlaceholder: string;
     sendBtn: string;
+    sendingBtn: string;
+    sentSuccess: string;
+    sentError: string;
+    fallbackMailto: string;
     draftReady: string;
     mailSubjectPrefix: string;
     mailGreeting: string;
@@ -173,8 +177,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       searchPlaceholder: 'Jump to section, project (MyLeenTo3, OdysMedic...) or CV...',
       noResults: 'No results for',
       sectionTag: 'SECTION',
-      cvActionTitle: 'Download Photo CV (PDF)',
-      cvActionSub: 'Formal UPCH Resume · 2 pages',
+      cvActionTitle: 'Download ATS Resume (EN · PDF)',
+      cvActionSub: 'International Harvard ATS · 2 pages',
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
       openMenu: 'Open menu',
@@ -191,9 +195,10 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     hero: {
       universityLine: 'UPCH · COMPUTER ENGINEERING',
+      positioningLine: 'Computer Engineering @ UPCH · Applied AI, Cybersecurity & 3D Vision Researcher',
       awardChip: 'L.I.A. UPCH · KIWIE SILVER',
       liveChip: 'OPEN TO 2026',
-      cvBtn: 'Resume PDF',
+      cvBtn: 'Resume (EN)',
       projectsBtn: 'Projects',
       badgeTooltip: 'Drag freely, tilt with cursor, or double-click to spin 360°',
       menu: {
@@ -387,17 +392,16 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       ],
       cvEyebrow: 'CURRICULUM VITAE · VERIFIED PDF',
       cvHeading: 'Professional CV & ATS',
-      cvPhotoBadge: 'With professional photo',
+      cvPhotoBadge: 'Harvard ATS · English PDF',
       openPdf: 'Open PDF',
       downloadPdf: 'Download',
       cvTracks: [
-        { id: 'upch-foto', label: 'Photo CV', roleFocus: 'Computer Engineering · AI, Full-Stack & Cybersecurity' },
+        { id: 'upch-foto', label: 'ATS · General (EN)', roleFocus: 'Computer Engineering · AI, Full-Stack & Cybersecurity (EN)' },
         { id: 'ia', label: 'ATS · AI & ML', roleFocus: 'AI, LLMs & 3D Vision Intern' },
         { id: 'software', label: 'ATS · Full-Stack', roleFocus: 'Software Engineering Intern' },
         { id: 'ciber', label: 'ATS · Security', roleFocus: 'Blue Team / Ethical Hacking Intern' },
         { id: 'investigacion', label: 'ATS · R&D / Grants', roleFocus: 'Research & International Fellowships' },
       ],
-      linkedinFollowers: '973 followers · 500+ connections',
       linkedinHeadline:
         'Ethical Hacker & Cybersecurity | Pentesting, Linux Hardening, Docker | Computer Engineering @ UPCH | L.I.A.',
       viewLinkedin: 'View LinkedIn Profile',
@@ -646,7 +650,11 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       emailPlaceholder: 'you@company.com',
       msgLabel: 'Message',
       msgPlaceholder: 'Tell me about the role, research project, or collaboration...',
-      sendBtn: 'Send Email',
+      sendBtn: 'Send Message',
+      sendingBtn: 'Sending...',
+      sentSuccess: 'Message delivered directly to Matias Darío. Thank you for reaching out!',
+      sentError: 'Could not reach the mail relay. Please use direct email:',
+      fallbackMailto: 'Open email client',
       draftReady: 'Draft opened in your email client.',
       mailSubjectPrefix: 'Contact from Something About — ',
       mailGreeting: 'Hi Matias Darío,',
@@ -663,8 +671,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       searchPlaceholder: 'Aller à une section, projet (MyLeenTo3, OdysMedic...) ou CV...',
       noResults: 'Aucun résultat pour',
       sectionTag: 'SECTION',
-      cvActionTitle: 'Télécharger le CV avec photo (PDF)',
-      cvActionSub: 'CV formel UPCH · 2 pages',
+      cvActionTitle: 'Télécharger le CV ATS (EN · PDF)',
+      cvActionSub: 'CV international Harvard ATS · 2 pages',
       themeToLight: 'Passer en mode clair',
       themeToDark: 'Passer en mode sombre',
       openMenu: 'Ouvrir le menu',
@@ -681,9 +689,10 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     hero: {
       universityLine: 'UPCH · GÉNIE INFORMATIQUE',
+      positioningLine: 'Génie Informatique @ UPCH · Chercheur en IA Appliquée, Cybersécurité & Vision 3D',
       awardChip: 'L.I.A. UPCH · ARGENT KIWIE',
       liveChip: 'OUVERT 2026',
-      cvBtn: 'CV avec Photo',
+      cvBtn: 'CV ATS (EN)',
       projectsBtn: 'Projets',
       badgeTooltip: 'Glissez librement, inclinez avec le curseur ou double-cliquez pour tourner à 360°',
       menu: {
@@ -877,17 +886,16 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       ],
       cvEyebrow: 'CURRICULUM VITAE · PDF VÉRIFIÉ',
       cvHeading: 'CV Professionnel & ATS',
-      cvPhotoBadge: 'Avec photo professionnelle',
+      cvPhotoBadge: 'Harvard ATS · Anglais PDF',
       openPdf: 'Ouvrir PDF',
       downloadPdf: 'Télécharger',
       cvTracks: [
-        { id: 'upch-foto', label: 'CV Photo', roleFocus: 'Génie Informatique · IA, Full-Stack & Cybersécurité' },
+        { id: 'upch-foto', label: 'ATS · Général (EN)', roleFocus: 'Génie Informatique · IA, Full-Stack & Cybersécurité (EN)' },
         { id: 'ia', label: 'ATS · IA & ML', roleFocus: 'Stagiaire IA, LLMs & Vision 3D' },
         { id: 'software', label: 'ATS · Full-Stack', roleFocus: 'Stagiaire Génie Logiciel' },
         { id: 'ciber', label: 'ATS · Sécurité', roleFocus: 'Stagiaire Blue Team / Ethical Hacking' },
         { id: 'investigacion', label: 'ATS · R&D / Bourses', roleFocus: 'Recherche & Stages Internationaux' },
       ],
-      linkedinFollowers: '973 abonnés · 500+ relations',
       linkedinHeadline:
         'Ethical Hacker & Cybersécurité | Pentesting, Linux Hardening, Docker | Génie Informatique @ UPCH | L.I.A.',
       viewLinkedin: 'Voir le profil LinkedIn',
@@ -1136,7 +1144,11 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       emailPlaceholder: 'vous@entreprise.com',
       msgLabel: 'Message',
       msgPlaceholder: 'Parlez-moi de votre projet, opportunité ou collaboration...',
-      sendBtn: 'Envoyer un E-mail',
+      sendBtn: 'Envoyer le Message',
+      sendingBtn: 'Envoi en cours...',
+      sentSuccess: 'Message envoyé directement à Matias Darío. Merci pour votre contact !',
+      sentError: 'Impossible de joindre le relais mail. Utilisez le lien direct :',
+      fallbackMailto: 'Ouvrir le client mail',
       draftReady: 'Brouillon prêt dans votre client mail.',
       mailSubjectPrefix: 'Contact depuis Something About — ',
       mailGreeting: 'Bonjour Matias Darío,',
@@ -1153,8 +1165,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       searchPlaceholder: 'Ir para seção, projeto (MyLeenTo3, OdysMedic...) ou CV...',
       noResults: 'Sem resultados para',
       sectionTag: 'SEÇÃO',
-      cvActionTitle: 'Baixar CV com Foto (PDF)',
-      cvActionSub: 'Currículo formal UPCH · 2 páginas',
+      cvActionTitle: 'Baixar CV ATS (EN · PDF)',
+      cvActionSub: 'Currículo internacional Harvard ATS · 2 páginas',
       themeToLight: 'Mudar para modo claro',
       themeToDark: 'Mudar para modo escuro',
       openMenu: 'Abrir menu',
@@ -1171,9 +1183,10 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     hero: {
       universityLine: 'UPCH · ENGENHARIA INFORMÁTICA',
+      positioningLine: 'Engenharia Informática @ UPCH · Pesquisador em IA Aplicada, Cibersegurança & Visão 3D',
       awardChip: 'L.I.A. UPCH · PRATA KIWIE',
       liveChip: 'DISPONÍVEL 2026',
-      cvBtn: 'CV com Foto',
+      cvBtn: 'CV ATS (EN)',
       projectsBtn: 'Projetos',
       badgeTooltip: 'Arraste livremente, incline com o cursor ou dê duplo clique para girar 360°',
       menu: {
@@ -1367,17 +1380,16 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       ],
       cvEyebrow: 'CURRÍCULO VITAE · PDF VERIFICADO',
       cvHeading: 'CV Profissional & ATS',
-      cvPhotoBadge: 'Com foto profissional',
+      cvPhotoBadge: 'Harvard ATS · Inglês PDF',
       openPdf: 'Abrir PDF',
       downloadPdf: 'Baixar',
       cvTracks: [
-        { id: 'upch-foto', label: 'CV com Foto', roleFocus: 'Engenharia Informática · IA, Full-Stack & Cibersegurança' },
+        { id: 'upch-foto', label: 'ATS · Geral (EN)', roleFocus: 'Engenharia Informática · IA, Full-Stack & Cibersegurança (EN)' },
         { id: 'ia', label: 'ATS · IA & ML', roleFocus: 'Estagiário em IA, LLMs & Visão 3D' },
         { id: 'software', label: 'ATS · Full-Stack', roleFocus: 'Estagiário de Engenharia de Software' },
         { id: 'ciber', label: 'ATS · Segurança', roleFocus: 'Estagiário Blue Team / Ethical Hacking' },
         { id: 'investigacion', label: 'ATS · P&D / Bolsas', roleFocus: 'Pesquisa & Estágios Internacionais' },
       ],
-      linkedinFollowers: '973 seguidores · 500+ conexões',
       linkedinHeadline:
         'Ethical Hacker & Cibersegurança | Pentesting, Linux Hardening, Docker | Eng. Informática @ UPCH | L.I.A.',
       viewLinkedin: 'Ver Perfil no LinkedIn',
@@ -1626,7 +1638,11 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       emailPlaceholder: 'voce@empresa.com',
       msgLabel: 'Mensagem',
       msgPlaceholder: 'Conte-me sobre a oportunidade, projeto ou colaboração...',
-      sendBtn: 'Enviar E-mail',
+      sendBtn: 'Enviar Mensagem',
+      sendingBtn: 'Enviando...',
+      sentSuccess: 'Mensagem enviada diretamente para Matias Darío. Obrigado pelo contato!',
+      sentError: 'Não foi possível conectar ao servidor de envio. Use o e-mail direto:',
+      fallbackMailto: 'Abrir cliente de e-mail',
       draftReady: 'Rascunho aberto no seu cliente de e-mail.',
       mailSubjectPrefix: 'Contato via Something About — ',
       mailGreeting: 'Olá Matias Darío,',
@@ -1661,6 +1677,7 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     hero: {
       universityLine: 'UPCH · INGENIERÍA INFORMÁTICA',
+      positioningLine: 'Ingeniería Informática @ UPCH · Investigador en IA Aplicada, Ciberseguridad y Visión 3D',
       awardChip: 'L.I.A. UPCH · KIWIE PLATA',
       liveChip: 'DISPONIBLE 2026',
       cvBtn: 'CV con Foto',
@@ -1867,7 +1884,6 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
         { id: 'ciber', label: 'ATS · Ciberseguridad', roleFocus: 'Practicante Blue Team / Ethical Hacking' },
         { id: 'investigacion', label: 'ATS · I+D / Becas', roleFocus: 'Investigación & Pasantías Internacionales' },
       ],
-      linkedinFollowers: '973 seguidores · 500+ contactos',
       linkedinHeadline:
         'Ethical Hacker & Ciberseguridad | Pentesting, Linux Hardening, Docker | Ing. Informática @ UPCH | L.I.A.',
       viewLinkedin: 'Ver Perfil Optimizado',
@@ -2116,7 +2132,11 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       emailPlaceholder: 'tu@correo.com',
       msgLabel: 'Mensaje',
       msgPlaceholder: 'Cuéntame sobre la oportunidad, proyecto o colaboración...',
-      sendBtn: 'Enviar Correo',
+      sendBtn: 'Enviar Mensaje',
+      sendingBtn: 'Enviando...',
+      sentSuccess: 'Mensaje enviado directamente a Matias Darío. ¡Gracias por escribir!',
+      sentError: 'No se pudo conectar con el servidor de envío. Usa el correo directo:',
+      fallbackMailto: 'Abrir cliente de correo',
       draftReady: 'Borrador listo en tu cliente de correo.',
       mailSubjectPrefix: 'Contacto desde Something About — ',
       mailGreeting: 'Hola Matias Darío,',

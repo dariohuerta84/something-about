@@ -96,7 +96,7 @@ export default function App() {
 
           <Navbar isDark={isDark} onToggleTheme={() => setIsDark((d) => !d)} />
 
-          <main className="relative z-10">
+          <main className="relative z-10 overflow-x-clip">
             <HeroSection />
             <SymmetricalSectionDivider label="ME" />
             <MeSection />
