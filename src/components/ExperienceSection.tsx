@@ -67,6 +67,7 @@ const STACK_THEMES = [
   { card: 'brutal-card-emerald', title: 'text-[var(--accent-emerald-bright)]' },
   { card: 'brutal-card-crimson', title: 'text-[var(--accent-crimson-bright)]' },
   { card: 'brutal-card-gold', title: 'text-[var(--accent-ochre-ink)]' },
+  { card: 'brutal-card-violet', title: 'text-[var(--accent-violet-bright)]' },
 ];
 
 export function ExperienceSection() {
@@ -273,6 +274,11 @@ export function ExperienceSection() {
                 {selectedCv.hasPhoto && (
                   <span className="px-2 py-0.5 bg-[#109e6d] text-white font-mono-tech text-[10px] font-bold uppercase border border-[#091324]">
                     {t.cvPhotoBadge}
+                  </span>
+                )}
+                {selectedCv.updatedBadge && (
+                  <span className="px-2 py-0.5 bg-[#091324] text-[#e2be63] font-mono-tech text-[10px] font-bold uppercase border border-[#091324]">
+                    {lang.toUpperCase()} · {selectedCv.updatedBadge}
                   </span>
                 )}
               </div>
@@ -591,7 +597,7 @@ export function ExperienceSection() {
           <p className="font-mono-tech text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent-sky)] mb-4">
             {t.stackEyebrow}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {TECH_STACK.map((group, idx) => {
               const theme = STACK_THEMES[idx % STACK_THEMES.length];
               return (

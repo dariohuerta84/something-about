@@ -56,22 +56,29 @@ export interface CvTrack {
   id: string;
   label: string;
   roleFocus: string;
-  file: string;
-  fileEn: string;
+  files: Record<'es' | 'en' | 'fr' | 'pt', string>;
   hasPhoto?: boolean;
+  updatedBadge?: string;
 }
 
 export function getPrimaryCvUrl(lang: 'en' | 'fr' | 'pt' | 'es'): string {
-  return lang === 'es'
-    ? './cv/CV_Matias_Huerta_UPCH_Foto.pdf'
-    : './cv/CV_Matias_Huerta_General_EN.pdf';
+  switch (lang) {
+    case 'es':
+      return './cv/CV_Matias_Huerta_UPCH_Foto.pdf';
+    case 'fr':
+      return './cv/CV_Matias_Huerta_UPCH_Foto_FR.pdf';
+    case 'pt':
+      return './cv/CV_Matias_Huerta_UPCH_Foto_PT.pdf';
+    default:
+      return './cv/CV_Matias_Huerta_UPCH_Foto_EN.pdf';
+  }
 }
 
 export function getCvTrackFile(
   track: CvTrack,
   lang: 'en' | 'fr' | 'pt' | 'es'
 ): string {
-  return lang === 'es' ? track.file : track.fileEn;
+  return track.files[lang];
 }
 
 export const PROFILE = {
@@ -96,9 +103,9 @@ export const PROFILE = {
   heroBio:
     'Ingeniería de software, ciberseguridad, IA aplicada y computación cuántica. Miembro del L.I.A. UPCH y Medalla de Plata en XIX KIWIE 2026 (Seúl).',
   whoAmI:
-    'Estudiante de 8vo ciclo de Ingeniería Informática en la UPCH. Investigador en el Laboratorio de Inteligencia Artificial (L.I.A.) y líder en el voluntariado LEAD UPCH.',
+    'Soy estudiante de 8vo ciclo de Ingeniería Informática en la UPCH. Investigo en el Laboratorio de Inteligencia Artificial (L.I.A.) y lidero el Pilar de Desarrollo Profesional en el voluntariado LEAD UPCH.',
   myApproach:
-    'Software verificable, contenedores seguros y modelos reproducibles con impacto medible en salud, seguridad e investigación científica.',
+    'Construyo software verificable, contenedores endurecidos y modelos reproducibles, aplicando liderazgo, comunicación efectiva, trabajo en equipo, adaptabilidad, resiliencia y ética para resolver problemas de alto impacto en salud, seguridad e investigación científica.',
 };
 
 export type CareerIconKey = 'code' | 'shield' | 'atom';
@@ -307,38 +314,87 @@ export const CV_TRACKS: CvTrack[] = [
   {
     id: 'upch-foto',
     label: 'CV con Foto',
-    roleFocus: 'Ingeniería Informática · IA, Full-Stack & Ciberseguridad',
-    file: './cv/CV_Matias_Huerta_UPCH_Foto.pdf',
-    fileEn: './cv/CV_Matias_Huerta_General_EN.pdf',
+    roleFocus: 'Formato formal UPCH con fotografía profesional',
+    files: {
+      es: './cv/CV_Matias_Huerta_UPCH_Foto.pdf',
+      en: './cv/CV_Matias_Huerta_UPCH_Foto_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_UPCH_Foto_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_UPCH_Foto_PT.pdf',
+    },
     hasPhoto: true,
+    updatedBadge: 'Dic 2026',
+  },
+  {
+    id: 'empresas-grandes',
+    label: 'Empresas Grandes (ATS)',
+    roleFocus: 'Generalista · Impacto, Liderazgo & Proyectos a Escala',
+    files: {
+      es: './cv/CV_Matias_Huerta_Empresas_Grandes.pdf',
+      en: './cv/CV_Matias_Huerta_Empresas_Grandes_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_Empresas_Grandes_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_Empresas_Grandes_PT.pdf',
+    },
+    updatedBadge: 'Dic 2026',
   },
   {
     id: 'ia',
-    label: 'ATS · IA & ML',
+    label: 'IA & ML',
     roleFocus: 'Practicante de IA, LLMs & Visión 3D',
-    file: './cv/CV_Matias_Huerta_IA.pdf',
-    fileEn: './cv/CV_Matias_Huerta_IA_EN.pdf',
+    files: {
+      es: './cv/CV_Matias_Huerta_IA.pdf',
+      en: './cv/CV_Matias_Huerta_IA_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_IA_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_IA_PT.pdf',
+    },
+    updatedBadge: 'Dic 2026',
   },
   {
     id: 'software',
-    label: 'ATS · Full-Stack',
-    roleFocus: 'Practicante de Ingeniería de Software',
-    file: './cv/CV_Matias_Huerta_Software.pdf',
-    fileEn: './cv/CV_Matias_Huerta_Software_EN.pdf',
+    label: 'Software',
+    roleFocus: 'Practicante de Ingeniería de Software Full-Stack',
+    files: {
+      es: './cv/CV_Matias_Huerta_Software.pdf',
+      en: './cv/CV_Matias_Huerta_Software_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_Software_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_Software_PT.pdf',
+    },
+    updatedBadge: 'Dic 2026',
   },
   {
     id: 'ciber',
-    label: 'ATS · Ciberseguridad',
+    label: 'Ciberseguridad',
     roleFocus: 'Practicante Blue Team / Ethical Hacking',
-    file: './cv/CV_Matias_Huerta_Ciberseguridad.pdf',
-    fileEn: './cv/CV_Matias_Huerta_Ciberseguridad_EN.pdf',
+    files: {
+      es: './cv/CV_Matias_Huerta_Ciberseguridad.pdf',
+      en: './cv/CV_Matias_Huerta_Ciberseguridad_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_Ciberseguridad_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_Ciberseguridad_PT.pdf',
+    },
+    updatedBadge: 'Dic 2026',
+  },
+  {
+    id: 'automatizacion',
+    label: 'Automatización',
+    roleFocus: 'Practicante DevOps, CI/CD, Scripting & Ofimática',
+    files: {
+      es: './cv/CV_Matias_Huerta_Automatizacion.pdf',
+      en: './cv/CV_Matias_Huerta_Automatizacion_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_Automatizacion_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_Automatizacion_PT.pdf',
+    },
+    updatedBadge: 'Dic 2026',
   },
   {
     id: 'investigacion',
-    label: 'ATS · I+D / Becas',
+    label: 'I+D / Becas',
     roleFocus: 'Investigación & Pasantías Internacionales',
-    file: './cv/CV_Matias_Huerta_Investigacion.pdf',
-    fileEn: './cv/CV_Matias_Huerta_Investigacion_EN.pdf',
+    files: {
+      es: './cv/CV_Matias_Huerta_Investigacion.pdf',
+      en: './cv/CV_Matias_Huerta_Investigacion_EN.pdf',
+      fr: './cv/CV_Matias_Huerta_Investigacion_FR.pdf',
+      pt: './cv/CV_Matias_Huerta_Investigacion_PT.pdf',
+    },
+    updatedBadge: 'Dic 2026',
   },
 ];
 
@@ -756,6 +812,10 @@ export const TECH_STACK = [
   {
     group: 'DevOps & Hardware',
     items: ['Docker & Compose', 'Arch / Ubuntu Server', 'GitHub Actions CI/CD', 'AWS EC2/S3 & GCP', 'Bash / Tmux / Nginx', 'Raspberry Pi 5 / AS7343'],
+  },
+  {
+    group: 'Ofimática & Productividad',
+    items: ['Microsoft 365', 'Excel (Avanzado)', 'Word & PowerPoint', 'Outlook', 'Google Workspace', 'Documentación Técnica'],
   },
 ];
 
