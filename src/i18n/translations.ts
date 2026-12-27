@@ -359,8 +359,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       zoomAria: 'Enlarge photo of',
       experiences: [
         {
-          period: 'MAY 2026 – PRESENT',
-          role: 'R&D Research Member',
+          period: 'MAY 2026 – DEC 2026',
+          role: 'Researcher',
           organization: 'Artificial Intelligence Laboratory (L.I.A.) — UPCH',
           bullets: [
             'Benchmarked frontier LLMs (Gemini, Claude, Gemma) for autonomous RAG and Function Calling agents.',
@@ -855,8 +855,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       zoomAria: 'Agrandir la photo de',
       experiences: [
         {
-          period: 'MAI 2026 – PRÉSENT',
-          role: 'Membre Recherche & Développement',
+          period: 'MAI 2026 – DÉC 2026',
+          role: 'Chercheur / Researcher',
           organization: 'Laboratoire d’Intelligence Artificielle (L.I.A.) — UPCH',
           bullets: [
             'Benchmarks de LLMs de pointe (Gemini, Claude, Gemma) pour agents RAG et Function Calling.',
@@ -1351,8 +1351,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       zoomAria: 'Ampliar foto de',
       experiences: [
         {
-          period: 'MAI 2026 – ATUAL',
-          role: 'Membro de Pesquisa & Desenvolvimento',
+          period: 'MAI 2026 – DEZ 2026',
+          role: 'Pesquisador / Researcher',
           organization: 'Laboratório de Inteligência Artificial (L.I.A.) — UPCH',
           bullets: [
             'Benchmarks de LLMs de fronteira (Gemini, Claude, Gemma) para agentes RAG e Function Calling.',
@@ -1847,8 +1847,8 @@ export const TRANSLATIONS: Record<Lang, UiStrings> = {
       zoomAria: 'Ampliar foto de',
       experiences: [
         {
-          period: 'MAY 2026 – ACTUALIDAD',
-          role: 'Miembro de Investigación & Desarrollo',
+          period: 'MAY 2026 – DIC 2026',
+          role: 'Investigador/Researcher',
           organization: 'Laboratorio de Inteligencia Artificial (L.I.A.) — UPCH',
           bullets: [
             'Benchmarks de LLMs frontera (Gemini, Claude, Gemma) para agentes RAG y Function Calling.',

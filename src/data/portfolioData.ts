@@ -101,7 +101,7 @@ export const PROFILE = {
     'Desarrollo Full-Stack & MLOps',
   ],
   heroBio:
-    'Ingeniería de software, ciberseguridad, IA aplicada y computación cuántica. Miembro del L.I.A. UPCH y Medalla de Plata en XIX KIWIE 2026 (Seúl).',
+    'Ingeniería de software, ciberseguridad, IA aplicada y computación cuántica. Investigador/Researcher en el L.I.A. UPCH y Medalla de Plata en XIX KIWIE 2026 (Seúl).',
   whoAmI:
     'Soy estudiante de 8vo ciclo de Ingeniería Informática en la UPCH. Investigo en el Laboratorio de Inteligencia Artificial (L.I.A.) y lidero el Pilar de Desarrollo Profesional en el voluntariado LEAD UPCH.',
   myApproach:
@@ -265,8 +265,8 @@ export const SOFT_SKILLS: {
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    period: 'MAY 2026 – ACTUALIDAD',
-    role: 'Miembro de Investigación & Desarrollo',
+    period: 'MAY 2026 – DIC 2026',
+    role: 'Investigador/Researcher',
     organization: 'Laboratorio de Inteligencia Artificial (L.I.A.) — UPCH',
     bullets: [
       'Benchmarks de LLMs frontera (Gemini, Claude, Gemma) para agentes RAG y Function Calling.',
@@ -807,11 +807,11 @@ export const TECH_STACK = [
   },
   {
     group: 'Ciberseguridad & Redes',
-    items: ['Kali Linux & CTFs', 'Nmap & Wireshark', 'Metasploit & Burp Suite', 'OWASP Top 10', 'Linux Hardening', 'RBAC / JWT / UFW'],
+    items: ['Seguridad de la Información', 'Kali Linux & CTFs', 'Nmap & Wireshark', 'Metasploit & Burp Suite', 'OWASP Top 10', 'Linux Hardening / RBAC'],
   },
   {
     group: 'DevOps & Hardware',
-    items: ['Docker & Compose', 'Arch / Ubuntu Server', 'GitHub Actions CI/CD', 'AWS EC2/S3 & GCP', 'Bash / Tmux / Nginx', 'Raspberry Pi 5 / AS7343'],
+    items: ['Docker & Compose', 'Arch / Ubuntu Server', 'GitHub Actions CI/CD', 'AWS EC2/S3 & Google Cloud (GCP)', 'Bash / Tmux / Nginx', 'Raspberry Pi 5 / AS7343'],
   },
   {
     group: 'Ofimática & Productividad',
